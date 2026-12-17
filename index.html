@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Wedding website templates</title>
-<meta name="claude:search" content="A browsable catalogue of three wedding website templates, Lumière, Verdant and Atelier. Clients filter by style, flip through screenshots of the invitation intro, countdown, RSVP and QR seating, open a live demo, and compare the static and PHP versions. Looks like a boutique template shop." />
+<title>Sealed &amp; Sent</title>
+<meta name="claude:search" content="A browsable catalogue of three wedding website templates, Lumière, Verdant and Atelier. Clients filter by style, flip through screenshots of the invitation intro, countdown, RSVP and QR seating, open a live demo, and compare the Static and Smart options. Sealed &amp; Sent, a boutique wedding website studio." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,400&family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,7 +22,11 @@ button{font:inherit;color:inherit}
 
 /* top */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
-.brand{font:600 22px/1 'Cormorant Garamond',serif;text-decoration:none}
+.brand{display:block;line-height:0}
+.brand img{height:44px;width:auto}
+.hero-seal{display:block;width:84px;height:84px;margin:0 0 18px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand img{width:28px;height:28px}
 .top nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
 .top nav a{text-decoration:none;color:var(--muted)}
 .top nav a:hover{color:var(--ink)}
@@ -88,6 +92,13 @@ button{font:inherit;color:inherit}
 .side .small{font-size:13px;color:var(--muted);margin-top:10px}
 
 /* compare */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.plan h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin:10px 0 8px}
+.plan p{color:var(--muted);margin:0}
+.plan .price{color:var(--ink,#2c221c);font-weight:600;margin-top:12px}
+.plan .price:empty{display:none}
+.plan-smart{border-color:var(--gold)}
 .cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .cmp thead th{background:var(--bg);font-size:14px}
@@ -110,9 +121,13 @@ details p{margin:0 0 14px;color:var(--muted)}
 .order h2{color:#fff}
 .order p{color:#e8e0d4;margin:0}
 .order .contact{font-size:15px;color:#e8e0d4;margin-top:8px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a,.order .contact a{color:inherit}
+.foot-contact{display:flex;flex-wrap:wrap;gap:10px}
 
 @media(max-width:860px){
+  .brand img{height:34px}
+  .hero-seal{width:64px;height:64px}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .stack{height:300px}
   .dgrid{grid-template-columns:minmax(0,1fr)}
@@ -122,21 +137,26 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+<meta property="og:title" content="Sealed &amp; Sent" />
+<meta property="og:image" content="brand/logo-stacked.png" />
 </head>
 <body>
 <div class="wrap top">
-  <a class="brand" href="#" id="brand">Wedding website templates</a>
-  <nav><a href="#designs">Designs</a><a href="#compare">Compare</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
+  <a class="brand" href="#" id="brand" aria-label="Sealed &amp; Sent home"><picture><source srcset="brand/logo-horizontal-white.svg" media="(prefers-color-scheme: dark)" /><img src="brand/logo-horizontal.svg" alt="Sealed &amp; Sent" width="296" height="44" /></picture></a>
+  <nav><a href="#designs">Designs</a><a href="#compare">Static or Smart</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
 </div>
 
 <section class="hero">
-  <video src="Lumiere-static/assets/monogram-silk.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video src="brand/silk.mp4" poster="brand/silk-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="wrap">
     <div>
+      <img class="hero-seal" src="brand/seal.svg" alt="" width="84" height="84" />
       <h1 id="h-title">Your invitation, opened online</h1>
-      <p id="h-sub">Guests open a sealed envelope, watch the countdown to your day, RSVP in seconds, and scan a QR code at the reception to find their seat.</p>
+      <p id="h-sub">Remember the little thrill of opening a wedding invitation? We bring that feeling online. Your guests break the seal, count down the days with you, say yes in a tap, and on the day itself find their seat with a quick scan.</p>
       <a class="cta" href="#designs">Browse the designs</a>
-      <ul><li>Envelope opening</li><li>Live countdown</li><li>RSVP</li><li>QR seating</li><li>Phone friendly</li></ul>
     </div>
     <div class="stack" aria-hidden="true">
       <img src="gallery-assets/verdant-2.jpg" alt="" />
@@ -148,8 +168,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 
 <main>
   <section class="sec wrap" id="designs">
-    <h2>Choose your design</h2>
-    <p class="lead">Every design includes the same features. Pick the look that feels like you, then open the live demo to try it.</p>
+    <h2>Choose a design, then let's talk</h2>
+    <p class="lead">Find the one that feels like the two of you and open the live demo. Then message us, and we'll make it yours: your colours, your photos, your story.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter by style"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -157,12 +177,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="detail wrap" id="detail" aria-live="polite"></section>
 
   <section class="sec wrap" id="compare">
-    <h2>Static or PHP?</h2>
-    <p class="lead">Both versions look the same. The PHP version keeps RSVPs on your own website and adds a private admin page.</p>
-    <table class="cmp">
-      <thead><tr><th>Feature</th><th>Static</th><th>PHP</th></tr></thead>
-      <tbody id="cmp"></tbody>
-    </table>
+    <h2>Static or Smart?</h2>
+    <p class="lead">Both look exactly the same to your guests. The difference is what you see behind the scenes.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">Static</span>
+        <h3>Simple and sweet</h3>
+        <p>Everything your guests need: the invitation, the countdown, RSVP and seat finder. Replies come straight to you.</p>
+        <p class="price" id="price-static"></p>
+      </div>
+      <div class="plan plan-smart">
+        <span class="tag">Smart</span>
+        <h3>Your own wedding dashboard</h3>
+        <p>Everything in Static, plus a private page just for the two of you. See who's coming and what they'll eat, read their messages, and move guests between tables anytime.</p>
+        <p class="price" id="price-smart"></p>
+      </div>
+    </div>
   </section>
 
   <section class="sec wrap" id="how">
@@ -184,7 +214,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
     <div class="order">
       <div>
         <h2 class="serif" style="margin:0 0 8px;font-size:40px;font-weight:500">Ready for yours?</h2>
-        <p>Tell us which design you like and your wedding date.</p>
+        <p>Tell us which design caught your eye and when the big day is. We'd love to hear about it.</p>
         <p class="contact" id="contact"></p>
       </div>
       <a class="cta" id="order-btn" href="#">Contact us</a>
@@ -197,11 +227,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 {
   /* ===== SHOP SETTINGS: edit these lines ===== */
   const SHOP = {
-    name: 'Wedding website templates',
-    email: 'hello@example.com',            // your email for orders
+    name: 'Sealed & Sent',
+    email: 'jeremy.snn@gmail.com',         // your email for orders
+    phone: '09277648679',                  // your mobile number (leave empty to hide)
     orderLink: '',                          // e.g. your Facebook page or Messenger link (optional)
     priceStatic: '',                        // e.g. '₱1,500' (leave empty to hide prices)
-    pricePhp: '',                           // e.g. '₱2,500'
+    priceSmart: '',                         // e.g. '₱2,500'
     demoGuest: 'Bianca Reyes',              // the demo invitation greets this guest
   };
   /* ========================================== */
@@ -221,28 +252,11 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
       intro: 'A charcoal folio with a terracotta lining. The side flap opens and a photo card slides out like a magazine cover.',
       best: ['City, restaurant and gallery venues', 'Black-tie or modern couples', 'Photo-led storytelling'] },
   ];
-  const FEATURES = [
-    ['Envelope or folder opening animation', 1, 1],
-    ['"Dear guest" personal invitation links', 1, 1],
-    ['Live countdown with walking bride and groom', 1, 1],
-    ['Story, venues, schedule, dress code, entourage, FAQ', 1, 1],
-    ['Photo gallery with full-screen viewer', 1, 1],
-    ['QR code seating lookup by name', 1, 1],
-    ['Printable QR sign, table cards and place cards', 1, 1],
-    ['Add to calendar', 1, 1],
-    ['RSVP to Google Sheets, Formspree or email', 1, 0],
-    ['RSVPs saved on your own website', 0, 1],
-    ['Private admin page: head count, meals, messages', 0, 1],
-    ['Download RSVPs for Excel or Google Sheets', 'Via Google Sheets', 1],
-    ['Edit seating online, see who is not seated yet', 0, 1],
-    ['Works on free hosting (GitHub Pages, Netlify)', 1, 0],
-    ['Needs PHP hosting (Hostinger, cPanel and similar)', 0, 1],
-  ];
   const FAQ = [
     ['Can I change the colours and fonts?', 'Yes. Each design can be recoloured to match your motif, and the photos, monogram and text are all replaceable.'],
     ['Do guests need to install anything?', 'No. The site opens in any phone or computer browser, and the QR codes work with the normal phone camera.'],
     ['How does QR seating work?', 'Guests scan the code at the entrance and type their name, and the site shows their table and who they are sitting with. Place cards can carry a personal code that opens straight to that guest\'s table.'],
-    ['Where do the RSVPs go?', 'In the static version they go to a Google Sheet, Formspree or your email. In the PHP version they are saved on your website, and you see them on a private admin page.'],
+    ['Where do the RSVPs go?', 'Straight to you. With Smart, you also get a private dashboard showing the head count and meal choices at a glance. Message us and we\'ll set up what works best for you.'],
     ['Can I update the seating after printing the codes?', 'Yes. The codes point to your site, so any change to the seating shows up straight away.'],
   ];
 
@@ -252,17 +266,16 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   const demo = (t, q) => `${t.folder}-static/index.html${q || ''}`;
 
   // shop text
-  $('brand').textContent = SHOP.name; document.title = SHOP.name;
+  document.title = SHOP.name;
   const contact = SHOP.orderLink || `mailto:${SHOP.email}`;
   $('order-btn').href = contact;
   if (SHOP.orderLink) $('order-btn').target = '_blank';
-  $('contact').textContent = `Email: ${SHOP.email}`;
-  $('foot').textContent = `© ${new Date().getFullYear()} ${SHOP.name}`;
+  const tel = SHOP.phone ? `<a href="tel:${esc(SHOP.phone.replace(/\s/g, ''))}">${esc(SHOP.phone)}</a>` : '';
+  const mail = `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`;
+  $('contact').innerHTML = [mail, tel].filter(Boolean).join(' · ');
+  $('foot').innerHTML = `<div class="foot-contact">${[mail, tel].filter(Boolean).join('<span>·</span>')}</div><div class="foot-brand"><img src="brand/seal.svg" alt="" />© ${new Date().getFullYear()} ${esc(SHOP.name)}</div>`;
+  $('price-static').textContent = SHOP.priceStatic; $('price-smart').textContent = SHOP.priceSmart;
 
-  // compare table
-  const cell = (v) => v === 1 ? '<span class="yes">✓ Included</span>' : v === 0 ? '<span class="no">–</span>' : `<span>${esc(v)}</span>`;
-  $('cmp').innerHTML = FEATURES.map(([f, a, b]) => `<tr><td>${esc(f)}</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`).join('') +
-    (SHOP.priceStatic || SHOP.pricePhp ? `<tr><td><b>Price</b></td><td class="price">${esc(SHOP.priceStatic)}</td><td class="price">${esc(SHOP.pricePhp)}</td></tr>` : '');
   $('faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
   // filters + cards
