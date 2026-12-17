@@ -143,6 +143,38 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .inq .done img{width:72px;height:72px;margin:6px auto 12px;display:block}
 .inq .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
 @media(max-width:520px){.inq .row{grid-template-columns:1fr}.inq form,.inq .done{padding:24px 20px}}
+/* ---- refined finish ---- */
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+.top nav{gap:26px}
+.top nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.cta{border-radius:2px;min-height:48px;padding:0 28px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s}
+.cta:hover{background:#94733a}
+.cta.ghost:hover{background:rgba(169,132,69,.1)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 14px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::after{content:'';width:48px;height:1px;background:currentColor;opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,20,16,.55),rgba(26,20,16,.1) 70%);z-index:0;pointer-events:none}
+.hero .wrap{z-index:1}
+.hero .eyebrow{color:#e6cf9e}
+.hero h1{font-weight:400;letter-spacing:.005em}
+.hero h1 em{color:#ead7ac;font-style:italic}
+.hero-seal{width:68px;height:68px}
+.hero .stack img{border-radius:3px}
+.sec{padding:84px 0}
+.sec h2{font-weight:400}
+.filters button{border-radius:2px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:0 20px}
+.card{border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card:hover{transform:none;box-shadow:0 18px 40px rgba(44,34,28,.12)}
+.card h3{font-weight:400}
+.plan,.steps li{border-radius:4px}
+.tag{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:11px!important;font-weight:500!important;letter-spacing:.24em!important;text-transform:uppercase;color:var(--gold)!important}
+.steps li::before{background:none;border:1px solid var(--gold);color:var(--gold);font:500 20px/1 'Cormorant Garamond',serif}
+.order{border-radius:4px;text-align:left}
+.order h2{font-weight:400!important}
+details{border-color:var(--line)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:28px}
+dialog.inq{border-radius:6px}
+.inq input,.inq select,.inq textarea{border-radius:3px}
+.inq h2{font-weight:400}
 @media(max-width:860px){
   .brand img{height:34px}
   .hero-seal{width:64px;height:64px}
@@ -172,7 +204,8 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div>
       <img class="hero-seal" src="brand/seal.svg" alt="" width="84" height="84" />
-      <h1 id="h-title">Your invitation, opened online</h1>
+      <p class="eyebrow">Wedding websites</p>
+      <h1 id="h-title">Your invitation, <em>opened online</em></h1>
       <p id="h-sub">Remember the little thrill of opening a wedding invitation? We bring that feeling online. Your guests break the seal, count down the days with you, say yes in a tap, and on the day itself find their seat with a quick scan.</p>
       <a class="cta" href="#designs">Browse the designs</a>
     </div>
@@ -186,6 +219,7 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 
 <main>
   <section class="sec wrap" id="designs">
+    <p class="eyebrow">The collection</p>
     <h2>Choose a design, then let's talk</h2>
     <p class="lead">Find the one that feels like the two of you and open the live demo. Then message us, and we'll make it yours: your colours, your photos, your story.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter by style"></div>
@@ -195,6 +229,7 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
   <section class="detail wrap" id="detail" aria-live="polite"></section>
 
   <section class="sec wrap" id="compare">
+    <p class="eyebrow">Two ways</p>
     <h2>Static or Smart?</h2>
     <p class="lead">Both look exactly the same to your guests. The difference is what you see behind the scenes.</p>
     <div class="plans">
@@ -214,6 +249,7 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
   </section>
 
   <section class="sec wrap" id="how">
+    <p class="eyebrow">The process</p>
     <h2>How it works</h2>
     <ol class="steps">
       <li><b>Pick a design</b><span>Browse the three designs and try each live demo.</span></li>
@@ -224,6 +260,7 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
   </section>
 
   <section class="sec wrap" id="faq">
+    <p class="eyebrow">Good to know</p>
     <h2>Questions</h2>
     <div id="faqs"></div>
   </section>
@@ -279,7 +316,7 @@ dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
     priceStatic: '',                        // e.g. '₱1,500' (leave empty to hide prices)
     priceSmart: '',                         // e.g. '₱2,500'
     demoGuest: 'Bianca Reyes',              // the demo invitation greets this guest
-    inquiryUrl: '',                         // your Google Apps Script web app URL (…/exec). Empty = opens an email instead
+    inquiryUrl: 'https://script.google.com/macros/s/AKfycbz6zBkgppJAzvC8hTLQith6OodGlKS87YJcB2sg_fnQ09YdV7WNlw2AA5nwtviYnc8T/exec',                         // your Google Apps Script web app URL (…/exec). Empty = opens an email instead
   };
   /* ========================================== */
 
