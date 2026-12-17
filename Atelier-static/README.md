@@ -52,7 +52,7 @@ Want replies stored on your own server with an admin dashboard? Use the **PHP ve
 ## 5. QR seating
 
 1. Fill in `seating.tables` in `config.js` (one entry per table, guests spelled the way they will type them).
-2. Publish the site and set `siteUrl` to its address, for example `'https://jeremyandshannen.com/'`.
+2. Publish the site and set `siteUrl` to its address, for example `'https://jamesandsophia.com/'`.
 3. Open `qr-kit.html`, tick what you need and click **Print / Save as PDF**:
    - **Entrance sign**: one big QR code. Guests scan it and type their name.
    - **Guest place cards**: each card's QR opens the site straight to that guest's table.

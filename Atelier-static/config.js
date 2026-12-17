@@ -5,12 +5,12 @@
    ===================================================================== */
 window.WEDDING = {
   couple: {
-    first: 'Jeremy',                 // shown first everywhere
-    second: 'Shannen',
-    firstFull: 'Jeremy Sison',
-    secondFull: 'Shannen Mikee Reyes',
+    first: 'James',                 // shown first everywhere
+    second: 'Sophia',
+    firstFull: 'James Bennett',
+    secondFull: 'Sophia Grace Carter',
     initials: 'J & S',
-    hashtag: '#JeremyAndShannenSayIDo',
+    hashtag: '#JamesAndSophiaSayIDo',
   },
 
   // Ceremony start, with your time zone offset (+08:00 = Philippines/Singapore, -05:00 = New York …)
@@ -30,7 +30,7 @@ window.WEDDING = {
   rsvpPhoto: 'assets/hands-and-bouquet.jpg',
 
   // Leave siteUrl empty while testing. Once your site is online, put its address here
-  // so every printed QR code points to the right place, e.g. 'https://jeremyandshannen.com/'
+  // so every printed QR code points to the right place, e.g. 'https://jamesandsophia.com/'
   siteUrl: '',
 
   invitation: {
@@ -40,7 +40,7 @@ window.WEDDING = {
     line2: 'as they celebrate their marriage',
     openLabel: 'Open your invitation',
     enterLabel: 'Enter',
-    dearLabel: 'Dear',               // "Dear Maria" appears when the link has ?guest=Maria
+    dearLabel: 'Dear',               // "Dear Olivia" appears when the link has ?guest=Olivia
   },
 
   welcome: {
@@ -95,10 +95,10 @@ window.WEDDING = {
   gifts: 'Your presence is the greatest gift. If you wish to honour us further, a contribution toward our first home would be warmly appreciated.',
 
   people: [
-    { group: 'Parents of the groom', names: ['Ramon Sison', 'Teresa Sison'] },
-    { group: 'Parents of the bride', names: ['Antonio Reyes', 'Carmela Reyes'] },
-    { group: 'Best man & maid of honour', names: ['Paolo Sison', 'Bianca Reyes'] },
-    { group: 'Principal sponsors', names: ['Eduardo & Lorna Santos', 'Victor & Grace Lim', 'Felipe & Rosa Cruz'] },
+    { group: 'Parents of the groom', names: ['Robert Bennett', 'Linda Bennett'] },
+    { group: 'Parents of the bride', names: ['Richard Carter', 'Susan Carter'] },
+    { group: 'Best man & maid of honour', names: ['Michael Bennett', 'Olivia Carter'] },
+    { group: 'Principal sponsors', names: ['Thomas & Karen Mitchell', 'David & Laura Hayes', 'William & Nancy Brooks'] },
   ],
 
   gallery: [
@@ -141,12 +141,12 @@ window.WEDDING = {
     intro: 'Scan the code at the entrance or type your name to find your table.',
     foundText: 'Welcome,',
     tables: [
-      { table: '1', name: 'Family of the groom', guests: ['Ramon Sison', 'Teresa Sison', 'Paolo Sison', 'Lia Sison', 'Miguel Sison', 'Ana Sison'] },
-      { table: '2', name: 'Family of the bride', guests: ['Antonio Reyes', 'Carmela Reyes', 'Bianca Reyes', 'Diego Reyes', 'Elena Reyes', 'Rafael Reyes'] },
-      { table: '3', name: 'Sponsors', guests: ['Eduardo Santos', 'Lorna Santos', 'Victor Lim', 'Grace Lim', 'Felipe Cruz', 'Rosa Cruz'] },
-      { table: '4', name: 'University friends', guests: ['Marco Villanueva', 'Kristine Dela Rosa', 'Jasper Tan', 'Nicole Ramos', 'Andrea Bautista', 'Carlo Mendoza'] },
-      { table: '5', name: 'Work family', guests: ['Patricia Gomez', 'Leo Fernandez', 'Hannah Uy', 'Joshua Castillo', 'Mae Aquino', 'Ivan Torres'] },
-      { table: '6', name: 'Childhood friends', guests: ['Bea Salazar', 'Nico Pascual', 'Trisha Valdez', 'Gabriel Ocampo', 'Sam Rivera', 'Joy Mercado'] },
+      { table: '1', name: 'Family of the groom', guests: ['Robert Bennett', 'Linda Bennett', 'Michael Bennett', 'Emily Bennett', 'Daniel Bennett', 'Abigail Bennett'] },
+      { table: '2', name: 'Family of the bride', guests: ['Richard Carter', 'Susan Carter', 'Olivia Carter', 'Ethan Carter', 'Claire Carter', 'Noah Carter'] },
+      { table: '3', name: 'Sponsors', guests: ['Thomas Mitchell', 'Karen Mitchell', 'David Hayes', 'Laura Hayes', 'William Brooks', 'Nancy Brooks'] },
+      { table: '4', name: 'University friends', guests: ['Tyler Morgan', 'Hannah Foster', 'Ryan Cooper', 'Madison Reed', 'Lauren Price', 'Brandon Hughes'] },
+      { table: '5', name: 'Work family', guests: ['Jessica Turner', 'Kevin Parker', 'Megan Ward', 'Joshua Collins', 'Ashley Gray', 'Justin Rogers'] },
+      { table: '6', name: 'Childhood friends', guests: ['Chloe Sanders', 'Nathan Ross', 'Taylor Jenkins', 'Caleb Russell', 'Sam Murphy', 'Molly Sullivan'] },
     ],
   },
 
