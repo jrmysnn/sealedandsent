@@ -125,6 +125,24 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-w
 footer a,.order .contact a{color:inherit}
 .foot-contact{display:flex;flex-wrap:wrap;gap:10px}
 
+dialog.inq{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.inq::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
+.inq form,.inq .done{padding:30px}
+.inq h2{font:500 34px/1.1 'Cormorant Garamond',serif;margin:0 0 6px}
+.inq .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.inq .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inq label{display:block;font-size:14px;font-weight:500;margin:0 0 12px}
+.inq input,.inq select,.inq textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.inq textarea{min-height:84px;resize:vertical}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.inq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.inq .bar{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.inq .ghost{color:var(--ink)}
+.inq .err{color:#b3261e;font-size:14px;min-height:1.2em;margin:4px 0 0}
+.inq .done{text-align:center}
+.inq .done img{width:72px;height:72px;margin:6px auto 12px;display:block}
+.inq .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
+@media(max-width:520px){.inq .row{grid-template-columns:1fr}.inq form,.inq .done{padding:24px 20px}}
 @media(max-width:860px){
   .brand img{height:34px}
   .hero-seal{width:64px;height:64px}
@@ -217,11 +235,38 @@ footer a,.order .contact a{color:inherit}
         <p>Tell us which design caught your eye and when the big day is. We'd love to hear about it.</p>
         <p class="contact" id="contact"></p>
       </div>
-      <a class="cta" id="order-btn" href="#">Contact us</a>
+      <button type="button" class="cta" id="order-btn">Inquire now</button>
     </div>
   </section>
 </main>
 <footer class="wrap" id="foot"></footer>
+<dialog class="inq" id="inq" aria-labelledby="inq-title">
+  <button type="button" class="x" id="inq-x" aria-label="Close">×</button>
+  <form id="inq-form" novalidate>
+    <h2 id="inq-title">Let's make it yours</h2>
+    <p class="sub">Tell us a little about your day and we'll get back to you soon.</p>
+    <label>Design<select name="design" id="inq-design"></select></label>
+    <div class="row">
+      <label>First name<input name="name" autocomplete="given-name" required /></label>
+      <label>Surname<input name="surname" autocomplete="family-name" required /></label>
+    </div>
+    <div class="row">
+      <label>Wedding date<input name="date" type="date" required /></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+    </div>
+    <label>Anything else? <span style="color:var(--muted);font-weight:400">(optional)</span><textarea name="message" placeholder="Your motif, venue, or questions"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <p class="err" id="inq-err" role="alert"></p>
+    <div class="bar"><button type="button" class="cta ghost" id="inq-cancel">Cancel</button><button type="submit" class="cta" id="inq-send">Send inquiry</button></div>
+  </form>
+  <div class="done" id="inq-done" hidden>
+    <img src="brand/seal.svg" alt="" />
+    <h2>Sealed and sent!</h2>
+    <p class="sub">Thank you, <span id="inq-who"></span>. We'll email you soon to talk about your day.</p>
+    <button type="button" class="cta" id="inq-ok">Close</button>
+  </div>
+</dialog>
+
 
 <script>
 {
@@ -234,6 +279,7 @@ footer a,.order .contact a{color:inherit}
     priceStatic: '',                        // e.g. '₱1,500' (leave empty to hide prices)
     priceSmart: '',                         // e.g. '₱2,500'
     demoGuest: 'Bianca Reyes',              // the demo invitation greets this guest
+    inquiryUrl: '',                         // your Google Apps Script web app URL (…/exec). Empty = opens an email instead
   };
   /* ========================================== */
 
@@ -267,9 +313,6 @@ footer a,.order .contact a{color:inherit}
 
   // shop text
   document.title = SHOP.name;
-  const contact = SHOP.orderLink || `mailto:${SHOP.email}`;
-  $('order-btn').href = contact;
-  if (SHOP.orderLink) $('order-btn').target = '_blank';
   const tel = SHOP.phone ? `<a href="tel:${esc(SHOP.phone.replace(/\s/g, ''))}">${esc(SHOP.phone)}</a>` : '';
   const mail = `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`;
   $('contact').innerHTML = [mail, tel].filter(Boolean).join(' · ');
@@ -327,7 +370,8 @@ footer a,.order .contact a{color:inherit}
           <h3>The opening</h3><p class="mood" style="margin:0">${esc(t.intro)}</p>
           <h3>Perfect for</h3><ul>${t.best.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
           <div class="acts">
-            <a class="cta" href="${demo(t, `?guest=${encodeURIComponent(SHOP.demoGuest)}`)}">Open live demo</a>
+            <button type="button" class="cta" data-inq="${t.id}">Inquire about this design</button>
+            <a class="cta ghost" href="${demo(t, `?guest=${encodeURIComponent(SHOP.demoGuest)}`)}">Open live demo</a>
             <a class="cta ghost" href="${demo(t, '?skipintro')}">Skip the opening</a>
           </div>
           <p class="small">In the demo, type "${esc(SHOP.demoGuest)}" in Find your seat to see a table.</p>
@@ -342,6 +386,43 @@ footer a,.order .contact a{color:inherit}
   function go(step) { shot = (shot + step + SHOTS.length) % SHOTS.length; drawDetail(); }
   addEventListener('keydown', (e) => { if (!cur) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
   addEventListener('hashchange', () => { drawDetail(); if (cur) $('detail').scrollIntoView({ block: 'start' }); });
+
+  // inquiry form
+  const dlg = $('inq'), form = $('inq-form');
+  $('inq-design').innerHTML = T.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.style)})</option>`).join('') + '<option value="Not sure yet">Not sure yet</option>';
+  function openInq(id) {
+    const t = T.find((x) => x.id === id);
+    $('inq-design').value = t ? t.name : 'Not sure yet';
+    form.hidden = false; $('inq-done').hidden = true; $('inq-err').textContent = '';
+    dlg.showModal(); form.elements.name.focus();
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-inq]'); if (b) openInq(b.dataset.inq); });
+  $('order-btn').onclick = () => openInq(cur ? cur.id : '');
+  for (const id of ['inq-x', 'inq-cancel', 'inq-ok']) $(id).onclick = () => dlg.close();
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form.elements, err = $('inq-err');
+    const miss = [['name', 'your first name'], ['surname', 'your surname'], ['date', 'your wedding date'], ['email', 'your email']].find(([k]) => !f[k].value.trim());
+    if (miss) { err.textContent = `Please add ${miss[1]}.`; f[miss[0]].focus(); return; }
+    if (!f.email.checkValidity()) { err.textContent = 'Please check your email address.'; f.email.focus(); return; }
+    err.textContent = '';
+    const data = new URLSearchParams(new FormData(form));
+    if (!SHOP.inquiryUrl) {
+      const body = `Design: ${f.design.value}\nName: ${f.name.value} ${f.surname.value}\nWedding date: ${f.date.value}\nEmail: ${f.email.value}\n\n${f.message.value}`;
+      location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent('Wedding website inquiry: ' + f.name.value + ' ' + f.surname.value)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const btn = $('inq-send'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await fetch(SHOP.inquiryUrl, { method: 'POST', mode: 'no-cors', body: data });
+      $('inq-who').textContent = f.name.value.trim();
+      form.reset(); form.hidden = true; $('inq-done').hidden = false; $('inq-ok').focus();
+    } catch {
+      err.textContent = `Sorry, that didn't go through. Please try again, or email us at ${SHOP.email}.`;
+    } finally { btn.disabled = false; btn.textContent = 'Send inquiry'; }
+  });
+
   drawGrid(); drawDetail();
   if (cur) $('detail').scrollIntoView();
 }
