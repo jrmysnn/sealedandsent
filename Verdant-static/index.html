@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3f4a2c" />
+  <meta name="description" content="" />
+  <title>Our Wedding</title>
+  <link rel="icon" type="image/png" href="assets/brand-monogram.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&family=Allura&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="config.js"></script>
+  <script src="js/qrcode.js" defer></script>
+  <script src="js/wedding-core.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M60 196C58 140 62 80 70 6"/><path d="M61 160c-18-6-30-20-32-38 16 4 28 16 32 38zM62 128c16-8 26-22 26-40-15 6-24 18-26 40zM63 98c-16-6-26-18-28-34 14 4 24 14 28 34zM66 70c14-8 22-20 22-34-13 5-20 15-22 34zM68 44c-12-5-19-14-20-26 11 3 18 11 20 26z" fill="currentColor" fill-opacity=".18"/></g></symbol>
+  </svg>
+
+  <!-- ============ INVITATION INTRO: pocket folder ============ -->
+  <div class="intro" data-intro data-timing="1100,2200,3300" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+    <p class="intro-hint" data-guest-greeting hidden><span data-text="invitation.dearLabel">Dear</span> <span data-guest-name></span></p>
+    <div class="folder" data-open-invite>
+      <div class="folder-inside">
+        <article class="folder-card">
+          <svg class="card-sprig"><use href="#sprig" /></svg>
+          <p class="card-eyebrow" data-text="invitation.eyebrow"></p>
+          <h2 class="card-names"><span data-text="couple.first"></span><em>and</em><span data-text="couple.second"></span></h2>
+          <p class="card-line" data-text="invitation.line1"></p>
+          <p class="card-date" data-text="dateText"></p>
+          <p class="card-time" data-text="timeText"></p>
+          <p class="card-venue" data-text="venue.ceremony.name"></p>
+          <button class="card-enter" type="button" data-enter-site><span data-text="invitation.enterLabel">Enter</span> →</button>
+        </article>
+        <div class="pocket"><span data-text="couple.initials"></span></div>
+      </div>
+      <div class="folder-cover">
+        <div class="cover-front">
+          <svg class="cover-sprig cover-sprig-l"><use href="#sprig" /></svg>
+          <svg class="cover-sprig cover-sprig-r"><use href="#sprig" /></svg>
+          <img class="cover-mono" data-src="monogram" alt="" />
+          <p class="cover-names"><span data-text="couple.first"></span> &amp; <span data-text="couple.second"></span></p>
+          <p class="cover-date" data-text="dateShort"></p>
+          <div class="band"><button class="band-tag" type="button">Open</button></div>
+        </div>
+        <div class="cover-back"></div>
+      </div>
+    </div>
+    <button class="intro-open" type="button" data-open-invite><span data-text="invitation.openLabel">Open your invitation</span></button>
+    <button class="intro-skip" type="button" data-skip-intro>Skip intro</button>
+  </div>
+
+  <header class="header" data-header>
+    <a class="brand" href="#top"><img data-src="monogram" alt="" /><span data-text="couple.initials"></span></a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav" class="nav" data-menu aria-label="Main">
+      <a href="#details">Details</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#seating">Seating</a>
+      <a class="nav-cta" href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <figure class="hero-photo"><img data-src="heroPhoto" alt="The couple" fetchpriority="high" /></figure>
+      <div class="hero-panel">
+        <svg class="hero-sprig"><use href="#sprig" /></svg>
+        <p class="eyebrow" data-text="invitation.eyebrow"></p>
+        <h1><span data-text="couple.first"></span><em>&amp;</em><span data-text="couple.second"></span></h1>
+        <p class="hero-line" data-text="invitation.line2"></p>
+        <p class="hero-date" data-text="dateText"></p>
+        <p class="hero-place" data-text="venue.ceremony.address"></p>
+        <div class="actions">
+          <a class="btn btn-cream" href="#rsvp">RSVP</a>
+          <a class="btn btn-ghost" href="#" data-calendar="google">Add to calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown section" id="countdown">
+      <p class="script-note">until we say I do</p>
+      <div class="clock" role="timer" aria-label="Time until the wedding">
+        <div class="unit"><span data-count="days" data-pad="3">000</span><small data-text="labels.days"></small></div>
+        <div class="unit"><span data-count="hours">00</span><small data-text="labels.hours"></small></div>
+        <div class="unit"><span data-count="minutes">00</span><small data-text="labels.minutes"></small></div>
+        <div class="unit"><span data-count="seconds">00</span><small data-text="labels.seconds"></small></div>
+      </div>
+      <p class="clock-done" data-countdown-done hidden>Today is the day!</p>
+
+      <div class="meadow" data-walk-scene data-show-if="walkingCouple.show" aria-label="The couple walking toward each other as the day approaches">
+        <div class="sun"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="walker walker-groom" aria-hidden="true"></div>
+        <div class="walker walker-bride" aria-hidden="true"></div>
+        <span class="walk-heart" aria-hidden="true">♥</span>
+        <p class="meadow-caption" data-text="walkingCouple.caption"></p>
+      </div>
+    </section>
+
+
+    <!-- MONOGRAM FILM (uses introVideo from config.js) -->
+    <section class="film" data-show-if="introVideo" aria-label="Monogram animation">
+      <video data-src="introVideo" data-poster="introPoster" autoplay muted loop playsinline aria-hidden="true"></video>
+    </section>
+
+    <section class="welcome section">
+      <div class="welcome-grid">
+        <div data-reveal>
+          <p class="eyebrow">Welcome</p>
+          <h2 data-text="welcome.title"></h2>
+          <p class="lead" data-text="welcome.text"></p>
+          <div class="story" data-render="story"></div>
+        </div>
+        <figure class="welcome-photo" data-reveal><img data-src="featurePhoto" alt="" loading="lazy" /><svg class="photo-sprig"><use href="#sprig" /></svg></figure>
+      </div>
+    </section>
+
+    <section class="details section" id="details">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Where &amp; when</p>
+        <h2>The details</h2>
+      </div>
+      <div class="venues" data-render="venues" data-reveal></div>
+      <div class="dress" data-reveal>
+        <div>
+          <h3 data-text="dressCode.title"></h3>
+          <p data-text="dressCode.text"></p>
+        </div>
+        <div class="palette" data-render="palette"></div>
+      </div>
+    </section>
+
+    <section class="schedule-sec section" id="schedule">
+      <div class="head" data-reveal>
+        <p class="eyebrow">The day</p>
+        <h2>Order of events</h2>
+      </div>
+      <ol class="schedule" data-render="schedule" data-reveal></ol>
+    </section>
+
+    <section class="gallery section" id="gallery">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Snapshots</p>
+        <h2>Our favourite moments</h2>
+      </div>
+      <div class="photos" data-render="gallery"></div>
+    </section>
+
+    <section class="people section">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Our people</p>
+        <h2>Standing beside us</h2>
+      </div>
+      <div class="party" data-render="party" data-reveal></div>
+      <div class="gift-note" data-reveal><h3>Gifts</h3><p data-text="gifts"></p></div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp-inner">
+        <div class="rsvp-copy" data-reveal>
+          <p class="eyebrow">Kindly reply</p>
+          <h2>Will you celebrate with us?</h2>
+          <p data-text="rsvp.deadline"></p>
+          <img class="rsvp-photo" data-src="rsvpPhoto" alt="" loading="lazy" />
+        </div>
+        <form id="rsvp-form" class="form" novalidate data-reveal>
+          <label class="w-field"><span>Your name</span><input name="name" required autocomplete="name" /></label>
+          <label class="w-field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+          <fieldset class="w-field choice">
+            <legend>Attending?</legend>
+            <label><input type="radio" name="attending" value="yes" checked /><span>Yes, I'll be there</span></label>
+            <label><input type="radio" name="attending" value="no" /><span>Sadly, no</span></label>
+          </fieldset>
+          <div class="row" data-if-attending>
+            <label class="w-field"><span>Guests</span><select name="guests"></select></label>
+            <label class="w-field"><span>Meal</span><select name="meal"></select></label>
+          </div>
+          <label class="w-field"><span>Message or dietary needs</span><textarea name="message" rows="3"></textarea></label>
+          <input class="w-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-olive" type="submit">Send my reply</button>
+          <p class="status" data-rsvp-status role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seating section" id="seating">
+      <div class="head" data-reveal>
+        <p class="eyebrow">At the reception</p>
+        <h2>Find your table</h2>
+        <p class="lead" data-text="seating.intro"></p>
+      </div>
+      <div class="seat-board" data-reveal>
+        <div class="seat-find">
+          <form id="seat-form" class="seat-form" role="search">
+            <label class="sr-only" for="seat-name">Your name</label>
+            <input id="seat-name" placeholder="Search your name…" autocomplete="name" />
+            <button class="btn btn-olive" type="submit">Search</button>
+          </form>
+          <div id="seat-suggest" class="suggest"></div>
+          <div id="seat-result" aria-live="polite"></div>
+          <div class="tables" data-render="tables"></div>
+        </div>
+        <aside class="seat-qr">
+          <div class="qr-frame" data-qr="seating"></div>
+          <p>Scan me at the venue</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="faq section">
+      <div class="head" data-reveal><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+      <div class="faqs" data-render="faq" data-reveal></div>
+    </section>
+
+    <section class="closing">
+      <svg class="closing-sprig"><use href="#sprig" /></svg>
+      <h2><span data-text="couple.first"></span> <em>&amp;</em> <span data-text="couple.second"></span></h2>
+      <p data-text="dateText"></p>
+      <p class="hashtag" data-text="couple.hashtag"></p>
+      <div class="actions"><a class="btn btn-cream" href="#" data-calendar="ics">Save the date</a></div>
+    </section>
+  </main>
+  <footer class="footer"><span data-text="footer"></span> · <span data-text="couple.initials"></span></footer>
+</body>
+</html>

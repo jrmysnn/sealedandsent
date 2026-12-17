@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wedding website templates</title>
+<meta name="claude:search" content="A browsable catalogue of three wedding website templates, Lumière, Verdant and Atelier. Clients filter by style, flip through screenshots of the invitation intro, countdown, RSVP and QR seating, open a live demo, and compare the static and PHP versions. Looks like a boutique template shop." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,400&family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ee,#141210);--ink:light-dark(#221e1a,#f2ece4);--muted:light-dark(#5f5850,#b3aaa0);--card:light-dark(#fff,#1e1b18);--line:light-dark(#e6dfd5,#302b26);--gold:#a98445;--deep:light-dark(#2c221c,#0d0b0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.brand{font:600 22px/1 'Cormorant Garamond',serif;text-decoration:none}
+.top nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--deep);overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,720px);padding-block:56px}
+.hero h1{font:500 clamp(38px,5.4vw,64px)/1.05 'Cormorant Garamond',serif;margin:0 0 16px}
+.hero p{font-size:18px;max-width:52ch;margin:0 0 26px;color:#f3ede4}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
+.cta.ghost{background:transparent;border:1px solid currentColor}
+.hero .stack{position:relative;height:min(52vh,460px)}
+.hero .stack img{position:absolute;width:62%;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.hero .stack img:nth-child(1){left:0;top:8%;transform:rotate(-4deg)}
+.hero .stack img:nth-child(2){left:22%;top:0;z-index:2}
+.hero .stack img:nth-child(3){right:0;top:16%;transform:rotate(4deg)}
+.hero ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:26px 0 0}
+.hero li{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-size:14px}
+
+/* filters + grid */
+.sec{padding:64px 0}
+.sec h2{font:500 clamp(32px,4vw,46px)/1.05 'Cormorant Garamond',serif;margin:0 0 8px}
+.sec .lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.card .pic{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.card .pic img.alt{position:absolute;inset:0;opacity:0}
+.card:hover .pic img.alt{opacity:1}
+.card .body{padding:18px 20px 20px;display:grid;gap:8px}
+.card h3{margin:0;font-size:30px;font-weight:500;line-height:1.05}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.dots{display:flex;gap:6px}.dots span{width:20px;height:20px;border-radius:50%;border:1px solid var(--line)}
+.tag{justify-self:start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+
+/* detail */
+.detail{display:none;padding:28px 20px 64px}
+.detail.on{display:block}
+.back{background:none;border:0;cursor:pointer;color:var(--muted);padding:10px 0;min-height:44px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.viewer{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/10}
+.viewer img{width:100%;height:100%;object-fit:cover}
+.viewer .cap{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;padding:6px 12px;border-radius:999px;font-size:14px}
+.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#222;font-size:24px;cursor:pointer}
+.viewer .prev{left:12px}.viewer .next{right:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scroll-snap-type:x mandatory}
+.thumbs button{flex:0 0 auto;width:120px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;scroll-snap-align:start}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.thumbs span{display:block;font-size:12px;padding:3px 0;color:var(--muted)}
+.side h2{font-size:46px;margin:0;font-weight:500;line-height:1.05}
+.side .mood{color:var(--muted);margin:6px 0 16px}
+.side .phone{float:right;width:120px;margin:0 0 10px 16px;border-radius:18px;border:5px solid #111;overflow:hidden}
+.side h3{font-size:15px;margin:18px 0 6px}
+.side ul{margin:0;padding-left:18px;color:var(--muted)}
+.side .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;clear:both}
+.side .cta.ghost{color:var(--ink)}
+.side .small{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* compare */
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{background:var(--bg);font-size:14px}
+.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center;width:22%}
+.yes{color:#3b7a2a;font-weight:600}.no{color:var(--muted)}
+.price{font:600 22px/1 'Cormorant Garamond',serif}
+
+/* steps + faq */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:600;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{margin:0 0 14px;color:var(--muted)}
+.order{background:var(--deep);color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.order h2{color:#fff}
+.order p{color:#e8e0d4;margin:0}
+.order .contact{font-size:15px;color:#e8e0d4;margin-top:8px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .stack{height:300px}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .order{grid-template-columns:minmax(0,1fr)}
+  .cmp{font-size:14px}
+  .cmp th,.cmp td{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <a class="brand" href="#" id="brand">Wedding website templates</a>
+  <nav><a href="#designs">Designs</a><a href="#compare">Compare</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
+</div>
+
+<section class="hero">
+  <video src="Lumiere-static/assets/monogram-silk.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="wrap">
+    <div>
+      <h1 id="h-title">Your invitation, opened online</h1>
+      <p id="h-sub">Guests open a sealed envelope, watch the countdown to your day, RSVP in seconds, and scan a QR code at the reception to find their seat.</p>
+      <a class="cta" href="#designs">Browse the designs</a>
+      <ul><li>Envelope opening</li><li>Live countdown</li><li>RSVP</li><li>QR seating</li><li>Phone friendly</li></ul>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img src="gallery-assets/verdant-2.jpg" alt="" />
+      <img src="gallery-assets/lumiere-2.jpg" alt="" />
+      <img src="gallery-assets/atelier-2.jpg" alt="" />
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="sec wrap" id="designs">
+    <h2>Choose your design</h2>
+    <p class="lead">Every design includes the same features. Pick the look that feels like you, then open the live demo to try it.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by style"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="detail wrap" id="detail" aria-live="polite"></section>
+
+  <section class="sec wrap" id="compare">
+    <h2>Static or PHP?</h2>
+    <p class="lead">Both versions look the same. The PHP version keeps RSVPs on your own website and adds a private admin page.</p>
+    <table class="cmp">
+      <thead><tr><th>Feature</th><th>Static</th><th>PHP</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+  </section>
+
+  <section class="sec wrap" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Pick a design</b><span>Browse the three designs and try each live demo.</span></li>
+      <li><b>Send your details</b><span>Names, date, venue, photos, schedule and your guest list with table numbers.</span></li>
+      <li><b>Review your site</b><span>We set it up with your details and send you a private link to check.</span></li>
+      <li><b>Share and print</b><span>Send personal invite links and print the QR seating sign, table cards and place cards.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec wrap" id="faq">
+    <h2>Questions</h2>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="sec wrap" id="order">
+    <div class="order">
+      <div>
+        <h2 class="serif" style="margin:0 0 8px;font-size:40px;font-weight:500">Ready for yours?</h2>
+        <p>Tell us which design you like and your wedding date.</p>
+        <p class="contact" id="contact"></p>
+      </div>
+      <a class="cta" id="order-btn" href="#">Contact us</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+  /* ===== SHOP SETTINGS: edit these lines ===== */
+  const SHOP = {
+    name: 'Wedding website templates',
+    email: 'hello@example.com',            // your email for orders
+    orderLink: '',                          // e.g. your Facebook page or Messenger link (optional)
+    priceStatic: '',                        // e.g. '₱1,500' (leave empty to hide prices)
+    pricePhp: '',                           // e.g. '₱2,500'
+    demoGuest: 'Bianca Reyes',              // the demo invitation greets this guest
+  };
+  /* ========================================== */
+
+  const SHOTS = ['Invitation', 'Card slides out', 'Home', 'Countdown & walking couple', 'RSVP', 'Find your seat', 'Photo gallery'];
+  const T = [
+    { id: 'lumiere', folder: 'Lumiere', name: 'Lumière', style: 'Classic', font: "'Cormorant Garamond',serif", sw: ['#f6f1e8', '#d9bd85', '#a98445', '#5b2b25', '#2c221c'],
+      mood: 'Ivory silk and antique gold. Romantic and timeless.',
+      intro: 'A sealed ivory envelope with your monogram pressed into a wax seal, over a looping silk animation. The flap lifts and the card slides out.',
+      best: ['Church and ballroom weddings', 'Gold, champagne or ivory motifs', 'Couples with a monogram'] },
+    { id: 'verdant', folder: 'Verdant', name: 'Verdant', style: 'Garden', font: "'Fraunces',serif", sw: ['#f5f2e7', '#c9d1b4', '#8a9a6b', '#3f4a2c', '#b39256'],
+      mood: 'Sage, olive and linen. Soft and botanical.',
+      intro: 'An olive pocket folder wrapped in a vellum band. The band slips away, the cover swings open and the card rises from the pocket.',
+      best: ['Garden, farm and outdoor weddings', 'Sage, olive or green motifs', 'Relaxed, natural feel'] },
+    { id: 'atelier', folder: 'Atelier', name: 'Atelier', style: 'Modern', font: "'Bodoni Moda',serif", sw: ['#efe9e1', '#d9c6ae', '#b5643c', '#8f4a2a', '#1d1b19'],
+      mood: 'Bone, charcoal and terracotta. Editorial and bold.',
+      intro: 'A charcoal folio with a terracotta lining. The side flap opens and a photo card slides out like a magazine cover.',
+      best: ['City, restaurant and gallery venues', 'Black-tie or modern couples', 'Photo-led storytelling'] },
+  ];
+  const FEATURES = [
+    ['Envelope or folder opening animation', 1, 1],
+    ['"Dear guest" personal invitation links', 1, 1],
+    ['Live countdown with walking bride and groom', 1, 1],
+    ['Story, venues, schedule, dress code, entourage, FAQ', 1, 1],
+    ['Photo gallery with full-screen viewer', 1, 1],
+    ['QR code seating lookup by name', 1, 1],
+    ['Printable QR sign, table cards and place cards', 1, 1],
+    ['Add to calendar', 1, 1],
+    ['RSVP to Google Sheets, Formspree or email', 1, 0],
+    ['RSVPs saved on your own website', 0, 1],
+    ['Private admin page: head count, meals, messages', 0, 1],
+    ['Download RSVPs for Excel or Google Sheets', 'Via Google Sheets', 1],
+    ['Edit seating online, see who is not seated yet', 0, 1],
+    ['Works on free hosting (GitHub Pages, Netlify)', 1, 0],
+    ['Needs PHP hosting (Hostinger, cPanel and similar)', 0, 1],
+  ];
+  const FAQ = [
+    ['Can I change the colours and fonts?', 'Yes. Each design can be recoloured to match your motif, and the photos, monogram and text are all replaceable.'],
+    ['Do guests need to install anything?', 'No. The site opens in any phone or computer browser, and the QR codes work with the normal phone camera.'],
+    ['How does QR seating work?', 'Guests scan the code at the entrance and type their name, and the site shows their table and who they are sitting with. Place cards can carry a personal code that opens straight to that guest\'s table.'],
+    ['Where do the RSVPs go?', 'In the static version they go to a Google Sheet, Formspree or your email. In the PHP version they are saved on your website, and you see them on a private admin page.'],
+    ['Can I update the seating after printing the codes?', 'Yes. The codes point to your site, so any change to the seating shows up straight away.'],
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (id) => document.getElementById(id);
+  const img = (t, i) => `gallery-assets/${t.id}-${i}.jpg`;
+  const demo = (t, q) => `${t.folder}-static/index.html${q || ''}`;
+
+  // shop text
+  $('brand').textContent = SHOP.name; document.title = SHOP.name;
+  const contact = SHOP.orderLink || `mailto:${SHOP.email}`;
+  $('order-btn').href = contact;
+  if (SHOP.orderLink) $('order-btn').target = '_blank';
+  $('contact').textContent = `Email: ${SHOP.email}`;
+  $('foot').textContent = `© ${new Date().getFullYear()} ${SHOP.name}`;
+
+  // compare table
+  const cell = (v) => v === 1 ? '<span class="yes">✓ Included</span>' : v === 0 ? '<span class="no">–</span>' : `<span>${esc(v)}</span>`;
+  $('cmp').innerHTML = FEATURES.map(([f, a, b]) => `<tr><td>${esc(f)}</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`).join('') +
+    (SHOP.priceStatic || SHOP.pricePhp ? `<tr><td><b>Price</b></td><td class="price">${esc(SHOP.priceStatic)}</td><td class="price">${esc(SHOP.pricePhp)}</td></tr>` : '');
+  $('faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+  // filters + cards
+  const styles = ['All', ...new Set(T.map((t) => t.style))];
+  let filter = 'All';
+  function drawGrid() {
+    $('filters').innerHTML = styles.map((s) => `<button type="button" aria-pressed="${s === filter}" data-f="${esc(s)}">${esc(s)}</button>`).join('');
+    $('grid').innerHTML = T.filter((t) => filter === 'All' || t.style === filter).map((t) => `
+      <button type="button" class="card" data-open="${t.id}" aria-label="View ${esc(t.name)}">
+        <div class="pic"><img src="${img(t, 1)}" alt="${esc(t.name)} invitation" loading="lazy" /><img class="alt" src="${img(t, 3)}" alt="" loading="lazy" /></div>
+        <div class="body">
+          <span class="tag">${esc(t.style)}</span>
+          <h3 style="font-family:${t.font}">${esc(t.name)}</h3>
+          <p>${esc(t.mood)}</p>
+          <div class="dots">${t.sw.map((c) => `<span style="background:${c}"></span>`).join('')}</div>
+        </div>
+      </button>`).join('');
+  }
+  $('filters').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (f) { filter = f; drawGrid(); } });
+  $('grid').addEventListener('click', (e) => { const id = e.target.closest('[data-open]')?.dataset.open; if (id) location.hash = id; });
+
+  // detail view
+  let cur = null, shot = 0;
+  function drawDetail() {
+    const t = T.find((x) => x.id === location.hash.slice(1));
+    const d = $('detail');
+    if (!t) { d.classList.remove('on'); cur = null; return; }
+    if (cur !== t) shot = 0;
+    cur = t;
+    const n = SHOTS.length;
+    d.innerHTML = `
+      <button type="button" class="back" id="back">← All designs</button>
+      <div class="dgrid">
+        <div>
+          <div class="viewer">
+            <img src="${img(t, shot + 1)}" alt="${esc(t.name)}: ${esc(SHOTS[shot])}" />
+            <span class="cap">${shot + 1} / ${n} · ${esc(SHOTS[shot])}</span>
+            <button type="button" class="nav prev" aria-label="Previous screen">‹</button>
+            <button type="button" class="nav next" aria-label="Next screen">›</button>
+          </div>
+          <div class="thumbs">${SHOTS.map((s, i) => `<button type="button" data-s="${i}" aria-current="${i === shot}"><img src="${img(t, i + 1)}" alt="" loading="lazy" /><span>${esc(s)}</span></button>`).join('')}</div>
+        </div>
+        <div class="side">
+          <img class="phone" src="gallery-assets/${t.id}-m.jpg" alt="${esc(t.name)} on a phone" />
+          <span class="tag">${esc(t.style)}</span>
+          <h2 style="font-family:${t.font}">${esc(t.name)}</h2>
+          <p class="mood">${esc(t.mood)}</p>
+          <div class="dots">${t.sw.map((c) => `<span style="background:${c}" title="${c}"></span>`).join('')}</div>
+          <h3>The opening</h3><p class="mood" style="margin:0">${esc(t.intro)}</p>
+          <h3>Perfect for</h3><ul>${t.best.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+          <div class="acts">
+            <a class="cta" href="${demo(t, `?guest=${encodeURIComponent(SHOP.demoGuest)}`)}">Open live demo</a>
+            <a class="cta ghost" href="${demo(t, '?skipintro')}">Skip the opening</a>
+          </div>
+          <p class="small">In the demo, type "${esc(SHOP.demoGuest)}" in Find your seat to see a table.</p>
+        </div>
+      </div>`;
+    d.classList.add('on');
+    $('back').onclick = () => { history.pushState('', '', location.pathname + location.search); drawDetail(); $('designs').scrollIntoView(); };
+    d.querySelector('.prev').onclick = () => go(-1);
+    d.querySelector('.next').onclick = () => go(1);
+    d.querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => { shot = +b.dataset.s; drawDetail(); }));
+  }
+  function go(step) { shot = (shot + step + SHOTS.length) % SHOTS.length; drawDetail(); }
+  addEventListener('keydown', (e) => { if (!cur) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  addEventListener('hashchange', () => { drawDetail(); if (cur) $('detail').scrollIntoView({ block: 'start' }); });
+  drawGrid(); drawDetail();
+  if (cur) $('detail').scrollIntoView();
+}
+</script>
+</body>
+</html>

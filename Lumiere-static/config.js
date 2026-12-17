@@ -1,0 +1,167 @@
+/* =====================================================================
+   WEDDING SETTINGS — edit this file only.
+   Every name, date, place, photo, RSVP option and seat lives here.
+   Save, then refresh the page to see your changes.
+   ===================================================================== */
+window.WEDDING = {
+  couple: {
+    first: 'Jeremy',                 // shown first everywhere
+    second: 'Shannen',
+    firstFull: 'Jeremy Sison',
+    secondFull: 'Shannen Mikee Reyes',
+    initials: 'J & S',
+    hashtag: '#JeremyAndShannenSayIDo',
+  },
+
+  // Ceremony start, with your time zone offset (+08:00 = Philippines/Singapore, -05:00 = New York …)
+  date: '2027-06-12T15:00:00+08:00',
+  dateText: 'Saturday, June 12, 2027',
+  dateShort: '06 · 12 · 2027',
+  timeText: '3:00 in the afternoon',
+  durationHours: 7,                  // used for the calendar invite
+
+  // Your logo and the looping intro video (replace the files in /assets or point to new ones)
+  monogram: 'assets/brand-monogram.png',
+  introVideo: 'assets/monogram-loop.mp4',
+  introPoster: 'assets/monogram-loop-poster.jpg',
+  introBackdrop: 'assets/monogram-silk.mp4', // same loop without the names, used behind the envelope
+  heroPhoto: 'assets/embrace.jpg',
+  featurePhoto: 'assets/looking-at-each-other.jpg',
+  rsvpPhoto: 'assets/hands-and-bouquet.jpg',
+
+  // Leave siteUrl empty while testing. Once your site is online, put its address here
+  // so every printed QR code points to the right place, e.g. 'https://jeremyandshannen.com/'
+  siteUrl: '',
+
+  invitation: {
+    showIntro: true,                 // false hides the envelope opening
+    eyebrow: 'Together with their families',
+    line1: 'request the honour of your presence',
+    line2: 'as they celebrate their marriage',
+    openLabel: 'Open your invitation',
+    enterLabel: 'Enter',
+    dearLabel: 'Dear',               // "Dear Maria" appears when the link has ?guest=Maria
+  },
+
+  welcome: {
+    title: 'The beginning of forever',
+    text: 'We are so grateful for the people who have shaped our story, and we would love for you to be there as we begin our next chapter together.',
+  },
+
+  venue: {
+    ceremony: {
+      label: 'Ceremony',
+      name: 'Chapel of Our Lady of the Garden',
+      time: '3:00 PM',
+      address: '24 Acacia Lane, Tagaytay City',
+      mapUrl: 'https://maps.google.com/?q=Tagaytay+City',
+    },
+    reception: {
+      label: 'Reception',
+      name: 'The Glasshouse at Hillcrest',
+      time: '5:30 PM',
+      address: 'Hillcrest Estate, Tagaytay City',
+      mapUrl: 'https://maps.google.com/?q=Tagaytay+City',
+    },
+  },
+
+  schedule: [
+    { time: '2:30 PM', title: 'Guest arrival', note: 'Welcome drinks in the courtyard' },
+    { time: '3:00 PM', title: 'Ceremony', note: 'Please be seated by 2:50' },
+    { time: '4:00 PM', title: 'Photos & cocktails', note: 'Garden terrace' },
+    { time: '5:30 PM', title: 'Reception & dinner', note: 'The Glasshouse' },
+    { time: '7:30 PM', title: 'First dance', note: 'Then the dance floor is yours' },
+    { time: '10:00 PM', title: 'Send-off', note: 'Sparklers at the main door' },
+  ],
+
+  story: [
+    { when: '2019', title: 'First hello', text: 'A borrowed umbrella on a rainy afternoon, and a conversation that never really ended.' },
+    { when: '2022', title: 'Home together', text: 'Two bookshelves, one very opinionated cat, and the best Sunday breakfasts.' },
+    { when: '2026', title: 'The question', text: 'At sunset, by the lake where it all began. She said yes before he finished asking.' },
+  ],
+
+  dressCode: {
+    title: 'Formal attire',
+    text: 'We would love to see you in our wedding colours. Please avoid white and ivory.',
+    palette: [
+      { name: 'Champagne', hex: '#D8C3A0' },
+      { name: 'Antique gold', hex: '#B8955A' },
+      { name: 'Taupe', hex: '#9B8B7A' },
+      { name: 'Warm ivory', hex: '#F4EEE3' },
+      { name: 'Espresso', hex: '#4A3B30' },
+    ],
+  },
+
+  gifts: 'Your presence is the greatest gift. If you wish to honour us further, a contribution toward our first home would be warmly appreciated.',
+
+  people: [
+    { group: 'Parents of the groom', names: ['Ramon Sison', 'Teresa Sison'] },
+    { group: 'Parents of the bride', names: ['Antonio Reyes', 'Carmela Reyes'] },
+    { group: 'Best man & maid of honour', names: ['Paolo Sison', 'Bianca Reyes'] },
+    { group: 'Principal sponsors', names: ['Eduardo & Lorna Santos', 'Victor & Grace Lim', 'Felipe & Rosa Cruz'] },
+  ],
+
+  gallery: [
+    { src: 'assets/kiss-and-bouquet.jpg', caption: 'A kiss behind the bouquet', alt: 'The couple kissing behind a white bouquet' },
+    { src: 'assets/together.jpg', caption: 'Together, always', alt: 'The couple smiling together' },
+    { src: 'assets/hands-and-bouquet.jpg', caption: 'A promise in our hands', alt: 'Two hands holding a white bouquet' },
+    { src: 'assets/the-ring.jpg', caption: 'The sweetest surprise', alt: 'The bride showing her ring' },
+    { src: 'assets/close-together.jpg', caption: 'Right where we belong', alt: 'The couple standing close with their bouquet' },
+    { src: 'assets/showing-the-ring.jpg', caption: 'A moment worth keeping', alt: 'The couple showing the engagement ring' },
+  ],
+
+  faq: [
+    { q: 'Can I bring a plus one?', a: 'Your invitation shows the number of seats reserved for you. Please let us know in your RSVP.' },
+    { q: 'Are children welcome?', a: 'We love your little ones, but our celebration is adults only, except for our flower girls and ring bearer.' },
+    { q: 'Is there parking?', a: 'Yes, free parking is available at both the chapel and the reception venue.' },
+    { q: 'When should I RSVP by?', a: 'Kindly reply by May 1, 2027 so we can finalise seating.' },
+  ],
+
+  /* ---------- RSVP ----------
+     provider: 'demo'          → nothing is sent (good for previews)
+               'google-sheets' → paste your Apps Script web-app URL as endpoint (see README)
+               'formspree'     → paste your Formspree form URL as endpoint
+               'email'         → opens the guest's email app addressed to rsvp.email */
+  rsvp: {
+    provider: 'demo',
+    endpoint: '',
+    email: 'rsvp@example.com',
+    deadline: 'Kindly reply by May 1, 2027',
+    maxGuests: 4,
+    mealOptions: ['Beef tenderloin', 'Herb-roasted chicken', 'Grilled sea bass', 'Vegetarian risotto'],
+    thanksYes: 'Thank you! Your seat is waiting, and we can’t wait to celebrate with you.',
+    thanksNo: 'Thank you for letting us know. You will be dearly missed.',
+  },
+
+  /* ---------- QR seating ----------
+     Guests scan the QR code at the entrance (or on their place card) and type their name.
+     Personal QR codes link to ?guest=Name#seating and show the table straight away.
+     Print all codes from qr-kit.html. */
+  seating: {
+    intro: 'Scan the code at the entrance or type your name to find your table.',
+    foundText: 'Welcome,',
+    tables: [
+      { table: '1', name: 'Family of the groom', guests: ['Ramon Sison', 'Teresa Sison', 'Paolo Sison', 'Lia Sison', 'Miguel Sison', 'Ana Sison'] },
+      { table: '2', name: 'Family of the bride', guests: ['Antonio Reyes', 'Carmela Reyes', 'Bianca Reyes', 'Diego Reyes', 'Elena Reyes', 'Rafael Reyes'] },
+      { table: '3', name: 'Sponsors', guests: ['Eduardo Santos', 'Lorna Santos', 'Victor Lim', 'Grace Lim', 'Felipe Cruz', 'Rosa Cruz'] },
+      { table: '4', name: 'University friends', guests: ['Marco Villanueva', 'Kristine Dela Rosa', 'Jasper Tan', 'Nicole Ramos', 'Andrea Bautista', 'Carlo Mendoza'] },
+      { table: '5', name: 'Work family', guests: ['Patricia Gomez', 'Leo Fernandez', 'Hannah Uy', 'Joshua Castillo', 'Mae Aquino', 'Ivan Torres'] },
+      { table: '6', name: 'Childhood friends', guests: ['Bea Salazar', 'Nico Pascual', 'Trisha Valdez', 'Gabriel Ocampo', 'Sam Rivera', 'Joy Mercado'] },
+    ],
+  },
+
+  walkingCouple: {
+    show: true,
+    days: 365,            // the couple start walking toward each other this many days before the wedding
+    caption: 'Every day brings us one step closer',
+  },
+
+  labels: {
+    days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
+    table: 'Table', seats: 'guests', sharing: 'Sharing your table',
+    directions: 'Get directions', sending: 'Sending…',
+  },
+
+  footer: 'Made with love',
+};
+

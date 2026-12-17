@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d1b19" />
+  <meta name="description" content="" />
+  <title>Our Wedding</title>
+  <link rel="icon" type="image/png" href="assets/brand-monogram.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="config.js"></script>
+  <script src="js/qrcode.js" defer></script>
+  <script src="js/wedding-core.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ INVITATION INTRO: side-opening folio ============ -->
+  <div class="intro" data-intro data-timing="1000,2300,3400" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+    <div class="intro-top">
+      <span>No. 001</span>
+      <span data-guest-greeting hidden><span data-text="invitation.dearLabel">Dear</span> <span data-guest-name></span></span>
+      <span data-text="dateShort"></span>
+    </div>
+    <div class="folio" data-open-invite>
+      <article class="folio-card">
+        <div class="fc-photo"><img data-src="heroPhoto" alt="" /></div>
+        <div class="fc-body">
+          <p class="fc-kicker">The wedding of</p>
+          <h2 class="fc-names"><span data-text="couple.first"></span> <em>&amp;</em> <span data-text="couple.second"></span></h2>
+          <p class="fc-line" data-text="invitation.line1"></p>
+          <p class="fc-date" data-text="dateShort"></p>
+          <p class="fc-venue"><span data-text="venue.ceremony.name"></span> · <span data-text="venue.ceremony.time"></span></p>
+          <button class="fc-enter" type="button" data-enter-site><span data-text="invitation.enterLabel">Enter</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <div class="folio-body">
+        <p class="fb-label">Invitation</p>
+        <p class="fb-names"><span data-text="couple.first"></span><br /><em>&amp;</em> <span data-text="couple.second"></span></p>
+        <p class="fb-foot" data-text="venue.ceremony.address"></p>
+      </div>
+      <div class="folio-flap"><div class="flap-front"></div><div class="flap-back"></div></div>
+      <button class="folio-tab" type="button" aria-label="Open your invitation"><img data-src="monogram" alt="" /></button>
+    </div>
+    <div class="intro-bottom">
+      <button class="intro-open" type="button" data-open-invite><span data-text="invitation.openLabel">Open your invitation</span> <span aria-hidden="true">→</span></button>
+      <button class="intro-skip" type="button" data-skip-intro>Skip</button>
+    </div>
+  </div>
+
+  <header class="header" data-header>
+    <a class="brand" href="#top"><span data-text="couple.first"></span><em>&amp;</em><span data-text="couple.second"></span></a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" data-menu aria-label="Main">
+      <a href="#story"><small>01</small> Story</a>
+      <a href="#details"><small>02</small> Details</a>
+      <a href="#gallery"><small>03</small> Gallery</a>
+      <a href="#rsvp"><small>04</small> RSVP</a>
+      <a href="#seating"><small>05</small> Seating</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <h1 class="hero-names">
+        <span class="hn-1" data-text="couple.first"></span>
+        <span class="hn-amp">&amp;</span>
+        <span class="hn-2" data-text="couple.second"></span>
+      </h1>
+      <figure class="hero-photo"><img data-src="heroPhoto" alt="The couple" fetchpriority="high" /></figure>
+      <div class="hero-meta">
+        <p class="hm-label" data-text="invitation.eyebrow"></p>
+        <p class="hm-date" data-text="dateText"></p>
+        <p class="hm-place" data-text="venue.ceremony.address"></p>
+        <a class="btn btn-dark" href="#rsvp">RSVP <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-vert" data-text="dateShort"></p>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="tk"></span><span class="tk"></span></div></div>
+
+    <section class="countdown" id="countdown">
+      <div class="cd-head">
+        <p class="kicker">Countdown</p>
+        <p class="cd-date" data-text="dateText"></p>
+      </div>
+      <div class="clock" role="timer" aria-label="Time until the wedding">
+        <div><span data-count="days" data-pad="3">000</span><small data-text="labels.days"></small></div>
+        <div><span data-count="hours">00</span><small data-text="labels.hours"></small></div>
+        <div><span data-count="minutes">00</span><small data-text="labels.minutes"></small></div>
+        <div><span data-count="seconds">00</span><small data-text="labels.seconds"></small></div>
+      </div>
+      <p class="clock-done" data-countdown-done hidden>Today is the day.</p>
+      <div class="runway" data-walk-scene data-show-if="walkingCouple.show" aria-label="The couple walking toward each other as the day approaches">
+        <div class="runway-line"></div>
+        <div class="walker walker-groom" aria-hidden="true"></div>
+        <div class="walker walker-bride" aria-hidden="true"></div>
+        <span class="walk-heart" aria-hidden="true">●</span>
+        <p class="runway-cap" data-text="walkingCouple.caption"></p>
+      </div>
+    </section>
+
+
+    <!-- MONOGRAM FILM (uses introVideo from config.js) -->
+    <section class="film" data-show-if="introVideo" aria-label="Monogram animation">
+      <video data-src="introVideo" data-poster="introPoster" autoplay muted loop playsinline aria-hidden="true"></video>
+    </section>
+
+    <section class="chapter" id="story">
+      <div class="ch-side"><span class="ch-no">01</span><h2>Our<br /><em>story</em></h2></div>
+      <div class="ch-main">
+        <p class="big-lead" data-text="welcome.text"></p>
+        <div class="story" data-render="story"></div>
+        <figure class="story-photo"><img data-src="featurePhoto" alt="" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="details">
+      <div class="ch-side"><span class="ch-no">02</span><h2>The<br /><em>details</em></h2></div>
+      <div class="ch-main">
+        <div class="venues" data-render="venues"></div>
+        <h3 class="mini">Programme</h3>
+        <ol class="schedule" data-render="schedule"></ol>
+        <div class="split">
+          <div>
+            <h3 class="mini" data-text="dressCode.title"></h3>
+            <p data-text="dressCode.text"></p>
+            <div class="palette" data-render="palette"></div>
+          </div>
+          <div>
+            <h3 class="mini">Gifts</h3>
+            <p data-text="gifts"></p>
+          </div>
+        </div>
+        <h3 class="mini">The wedding party</h3>
+        <div class="party" data-render="party"></div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gal-head"><span class="ch-no">03</span><h2>Frames <em>&amp; moments</em></h2><p>Drag or scroll →</p></div>
+      <div class="photos" data-render="gallery"></div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp-side">
+        <span class="ch-no">04</span>
+        <h2>Kindly<br /><em>reply</em></h2>
+        <p data-text="rsvp.deadline"></p>
+      </div>
+      <form id="rsvp-form" class="form" novalidate>
+        <label class="w-field"><span>Full name</span><input name="name" required autocomplete="name" /></label>
+        <label class="w-field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+        <fieldset class="w-field choice">
+          <legend>Attendance</legend>
+          <label><input type="radio" name="attending" value="yes" checked /><span>Accept with pleasure</span></label>
+          <label><input type="radio" name="attending" value="no" /><span>Decline with regret</span></label>
+        </fieldset>
+        <div class="row" data-if-attending>
+          <label class="w-field"><span>Guests</span><select name="guests"></select></label>
+          <label class="w-field"><span>Meal</span><select name="meal"></select></label>
+        </div>
+        <label class="w-field"><span>Note</span><textarea name="message" rows="3"></textarea></label>
+        <input class="w-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-dark" type="submit">Send reply <span aria-hidden="true">→</span></button>
+        <p class="status" data-rsvp-status role="status"></p>
+      </form>
+    </section>
+
+    <section class="chapter seating" id="seating">
+      <div class="ch-side"><span class="ch-no">05</span><h2>Your<br /><em>seat</em></h2>
+        <div class="qr-frame" data-qr="seating"></div>
+        <p class="qr-cap">Scan at the venue</p>
+      </div>
+      <div class="ch-main">
+        <p class="big-lead" data-text="seating.intro"></p>
+        <form id="seat-form" class="seat-form" role="search">
+          <label class="sr-only" for="seat-name">Your name</label>
+          <input id="seat-name" placeholder="Your full name" autocomplete="name" />
+          <button type="submit" aria-label="Find my table">→</button>
+        </form>
+        <div id="seat-suggest" class="suggest"></div>
+        <div id="seat-result" aria-live="polite"></div>
+        <div class="tables" data-render="tables"></div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-side"><span class="ch-no">06</span><h2>Good<br /><em>to know</em></h2></div>
+      <div class="ch-main"><div class="faqs" data-render="faq"></div></div>
+    </section>
+
+    <section class="closing">
+      <img class="closing-mono" data-src="monogram" alt="" />
+      <h2><span data-text="couple.first"></span> <em>&amp;</em> <span data-text="couple.second"></span></h2>
+      <p class="closing-date" data-text="dateShort"></p>
+      <p class="hashtag" data-text="couple.hashtag"></p>
+      <div class="actions">
+        <a class="btn btn-light" href="#" data-calendar="ics">Add to calendar</a>
+        <a class="btn btn-outline" href="#" data-calendar="google">Google Calendar</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span data-text="footer"></span><span data-text="couple.initials"></span></footer>
+  <script>
+    // Ticker text built from config
+    document.addEventListener('DOMContentLoaded', () => {
+      const C = window.WEDDING, t = `${C.couple.first} & ${C.couple.second} — ${C.dateShort} — ${C.venue.ceremony.address} — `;
+      document.querySelectorAll('.tk').forEach((n) => { n.textContent = t.repeat(4); });
+    });
+  </script>
+</body>
+</html>

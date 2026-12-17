@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Seating Kit</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="js/qrcode.js"></script>
+  <style>
+    :root { --ink: #222; --muted: #777; --accent: #a98445; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Arial, sans-serif; color: var(--ink); background: #eee; }
+    .bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #ddd; padding: 1rem 1.4rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .bar h1 { font: 600 1rem Inter, sans-serif; margin: 0 1rem 0 0; }
+    .bar label { font-size: .85rem; display: flex; gap: .4rem; align-items: center; }
+    .bar input[type=url] { width: 340px; max-width: 70vw; padding: .5rem .7rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+    .bar button { padding: .6rem 1.1rem; border: 0; border-radius: 6px; background: #222; color: #fff; font: 600 .85rem Inter, sans-serif; cursor: pointer; }
+    .warn { background: #fff4d6; color: #6b4e00; padding: .8rem 1.4rem; font-size: .88rem; border-bottom: 1px solid #ecd9a0; }
+    .page { background: #fff; width: 210mm; min-height: 297mm; margin: 1.4rem auto; padding: 14mm; box-shadow: 0 4px 20px rgba(0,0,0,.08); page-break-after: always; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .sign { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 269mm; border: 1px solid var(--accent); outline: 1px solid var(--accent); outline-offset: -8px; }
+    .sign img.mono { width: 34mm; }
+    .sign h2 { font: 500 46pt 'Cormorant Garamond', serif; margin: 6mm 0 0; }
+    .sign .names { font: italic 500 20pt 'Cormorant Garamond', serif; color: var(--muted); margin: 2mm 0 10mm; }
+    .sign .qr { width: 95mm; }
+    .sign p { font-size: 11pt; color: var(--muted); max-width: 120mm; }
+    .sign .url { font-size: 9pt; word-break: break-all; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .place { border: 1px dashed #bbb; padding: 5mm 4mm; text-align: center; display: grid; justify-items: center; gap: 1mm; break-inside: avoid; }
+    .place .gn { font: 500 15pt 'Cormorant Garamond', serif; line-height: 1.1; }
+    .place .tn { font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .place .qr { width: 26mm; }
+    .place small { font-size: 6.5pt; color: var(--muted); }
+    .tables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; }
+    .tcard { border: 1px solid var(--accent); padding: 8mm; text-align: center; break-inside: avoid; }
+    .tcard .no { font: 500 54pt/1 'Cormorant Garamond', serif; }
+    .tcard .lbl { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+    .tcard .tname { font: italic 500 15pt 'Cormorant Garamond', serif; margin: 2mm 0 4mm; }
+    .tcard ul { list-style: none; padding: 0; margin: 0; font-size: 9.5pt; line-height: 1.7; }
+    .links table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    .links th, .links td { text-align: left; padding: 2.4mm 2mm; border-bottom: 1px solid #e5e5e5; vertical-align: middle; }
+    .links td.u { word-break: break-all; color: var(--muted); }
+    .links button { border: 1px solid #ccc; background: #fafafa; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; font: inherit; }
+    h3.sec { font: 600 9pt Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 6mm; }
+    .hide { display: none; }
+    @media print {
+      body { background: #fff; }
+      .bar, .warn, .links button { display: none !important; }
+      .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 10mm; }
+      .sign { min-height: 270mm; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>QR seating kit</h1>
+    <label>Website address <input type="url" id="base" placeholder="https://your-wedding-site.com/" /></label>
+    <label><input type="checkbox" data-sec="sign" checked /> Entrance sign</label>
+    <label><input type="checkbox" data-sec="tables" checked /> Table cards</label>
+    <label><input type="checkbox" data-sec="places" checked /> Guest place cards</label>
+    <label><input type="checkbox" data-sec="links" checked /> Personal invite links</label>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <div class="warn" id="warn" hidden>Set your real website address above (or <code>siteUrl</code> in config.js) before printing, so the QR codes open your live site.</div>
+  <div id="out"></div>
+
+  <script>
+  (() => {
+    const C = window.WEDDING;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const qr = (text) => {
+      const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make();
+      const n = q.getModuleCount(), m = 2, size = n + m * 2; let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m},${r + m}h1v1h-1z`;
+      return `<svg class="qr" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+    };
+    const baseInput = document.getElementById('base');
+    const fallback = location.href.split(/[?#]/)[0].replace(/qr-kit\.html$/, '');
+    baseInput.value = C.siteUrl || (location.protocol.startsWith('http') ? fallback : '');
+    const seatUrl = (b, name) => `${b}${name ? `?guest=${encodeURIComponent(name)}` : ''}#seating`;
+    const inviteUrl = (b, name) => `${b}?guest=${encodeURIComponent(name)}`;
+
+    function render() {
+      let b = baseInput.value.trim() || fallback;
+      if (!/\/$/.test(b) && !/\.html?$/.test(b)) b += '/';
+      document.getElementById('warn').hidden = /^https?:\/\//.test(baseInput.value.trim()) && !/localhost|127\.0\.0\.1/.test(baseInput.value);
+      const tables = C.seating?.tables || [];
+      const names = `${esc(C.couple.first)} &amp; ${esc(C.couple.second)}`;
+      const sign = `<section class="page" data-s="sign"><div class="sign">
+          ${C.monogram ? `<img class="mono" src="${esc(C.monogram)}" alt="" />` : ''}
+          <h2>Find your seat</h2>
+          <div class="names">${names} · ${esc(C.dateText)}</div>
+          ${qr(seatUrl(b, ''))}
+          <p>Scan with your phone camera, type your name, and we'll show you your table.</p>
+          <p class="url">${esc(seatUrl(b, ''))}</p></div></section>`;
+      const tcards = `<section class="page" data-s="tables"><h3 class="sec">Table cards</h3><div class="tables">${tables.map((t) => `
+          <div class="tcard"><div class="lbl">Table</div><div class="no">${esc(t.table)}</div><div class="tname">${esc(t.name || '')}</div>
+          <ul>${t.guests.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
+      const guests = tables.flatMap((t) => t.guests.map((g) => ({ g, t })));
+      const pages = [];
+      for (let i = 0; i < guests.length; i += 18) pages.push(guests.slice(i, i + 18));
+      const places = pages.map((pg, i) => `<section class="page" data-s="places"><h3 class="sec">Guest place cards ${pages.length > 1 ? `(${i + 1}/${pages.length})` : ''} · cut along the dashed lines</h3><div class="grid">${pg.map(({ g, t }) => `
+          <div class="place"><div class="gn">${esc(g)}</div><div class="tn">Table ${esc(t.table)}${t.name ? ` · ${esc(t.name)}` : ''}</div>${qr(seatUrl(b, g))}<small>Scan to see your table</small></div>`).join('')}</div></section>`).join('');
+      const links = `<section class="page links" data-s="links"><h3 class="sec">Personal invitation links: send each guest their own link (the invitation greets them by name)</h3>
+          <table><thead><tr><th>Guest</th><th>Table</th><th>Link</th><th></th></tr></thead><tbody>${guests.map(({ g, t }) => `
+          <tr><td>${esc(g)}</td><td>${esc(t.table)}</td><td class="u">${esc(inviteUrl(b, g))}</td><td><button type="button" data-copy="${esc(inviteUrl(b, g))}">Copy</button></td></tr>`).join('')}</tbody></table></section>`;
+      document.getElementById('out').innerHTML = sign + tcards + places + links;
+      document.querySelectorAll('[data-sec]').forEach((cb) => document.querySelectorAll(`[data-s="${cb.dataset.sec}"]`).forEach((p) => p.classList.toggle('hide', !cb.checked)));
+    }
+    document.addEventListener('click', (e) => {
+      const v = e.target.closest('[data-copy]')?.dataset.copy; if (!v) return;
+      navigator.clipboard?.writeText(v).then(() => { e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy'), 1200); });
+    });
+    baseInput.addEventListener('input', render);
+    document.querySelectorAll('[data-sec]').forEach((cb) => cb.addEventListener('change', render));
+    render();
+    // PHP version: use the seating plan saved in the admin page
+    if (C.seating?.source) fetch(C.seating.source, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && Array.isArray(j.tables)) { C.seating.tables = j.tables; render(); } }).catch(() => {});
+  })();
+  </script>
+</body>
+</html>
