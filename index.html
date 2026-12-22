@@ -186,6 +186,7 @@ dialog.inq{border-radius:6px}
   .cmp th,.cmp td{padding:10px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:900px){.nav-etsy{display:none}}
 </style>
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" />
@@ -196,7 +197,7 @@ dialog.inq{border-radius:6px}
 <body>
 <div class="wrap top">
   <a class="brand" href="#" id="brand" aria-label="Sealed &amp; Sent home"><picture><source srcset="brand/logo-horizontal-white.svg" media="(prefers-color-scheme: dark)" /><img src="brand/logo-horizontal.svg" alt="Sealed &amp; Sent" width="296" height="44" /></picture></a>
-  <nav><a href="#designs">Designs</a><a href="#compare">Static or Smart</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
+  <nav><a href="#designs">Designs</a><a href="#compare">Static or Smart</a><a href="#how">How it works</a><a href="#order">Order</a><a class="nav-etsy" href="https://www.etsy.com/shop/SealedAndSentPH" target="_blank" rel="noopener">Shop on Etsy</a></nav>
 </div>
 
 <section class="hero">
@@ -207,7 +208,7 @@ dialog.inq{border-radius:6px}
       <p class="eyebrow">Wedding websites</p>
       <h1 id="h-title">Your invitation, <em>opened online</em></h1>
       <p id="h-sub">Remember the little thrill of opening a wedding invitation? We bring that feeling online. Your guests break the seal, count down the days with you, say yes in a tap, and on the day itself find their seat with a quick scan.</p>
-      <a class="cta" href="#designs">Browse the designs</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="cta" href="#designs">Browse the designs</a><a class="cta ghost" href="https://www.etsy.com/shop/SealedAndSentPH" target="_blank" rel="noopener" style="color:#fff">Shop on Etsy</a></div>
     </div>
     <div class="stack" aria-hidden="true">
       <img src="gallery-assets/verdant-2.jpg" alt="" />
@@ -269,10 +270,10 @@ dialog.inq{border-radius:6px}
     <div class="order">
       <div>
         <h2 class="serif" style="margin:0 0 8px;font-size:40px;font-weight:500">Ready for yours?</h2>
-        <p>Tell us which design caught your eye and when the big day is. We'd love to hear about it.</p>
+        <p>Get your design instantly on Etsy, or tell us which one caught your eye and when the big day is. We'd love to hear about it.</p>
         <p class="contact" id="contact"></p>
       </div>
-      <button type="button" class="cta" id="order-btn">Inquire now</button>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="cta" href="https://www.etsy.com/shop/SealedAndSentPH" target="_blank" rel="noopener">Shop on Etsy</a><a class="cta ghost" href="https://www.etsy.com/listing/4642422367" target="_blank" rel="noopener">All 3 designs bundle</a><button type="button" class="cta ghost" id="order-btn">Inquire now</button></div>
     </div>
   </section>
 </main>
@@ -310,6 +311,8 @@ dialog.inq{border-radius:6px}
   /* ===== SHOP SETTINGS: edit these lines ===== */
   const SHOP = {
     name: 'Sealed & Sent',
+    etsyShop: 'https://www.etsy.com/shop/SealedAndSentPH', // your Etsy shop
+    etsyBundle: 'https://www.etsy.com/listing/4642422367', // all 3 designs bundle
     email: 'jeremy.snn@gmail.com',         // your email for orders
     phone: '09277648679',                  // your mobile number (leave empty to hide)
     orderLink: '',                          // e.g. your Facebook page or Messenger link (optional)
@@ -322,15 +325,15 @@ dialog.inq{border-radius:6px}
 
   const SHOTS = ['Invitation', 'Card slides out', 'Home', 'Countdown & walking couple', 'RSVP', 'Find your seat', 'Photo gallery'];
   const T = [
-    { id: 'lumiere', folder: 'Lumiere', name: 'Lumière', style: 'Classic', font: "'Cormorant Garamond',serif", sw: ['#f6f1e8', '#d9bd85', '#a98445', '#5b2b25', '#2c221c'],
+    { id: 'lumiere', folder: 'Lumiere', etsy: 'https://www.etsy.com/listing/4642409394', name: 'Lumière', style: 'Classic', font: "'Cormorant Garamond',serif", sw: ['#f6f1e8', '#d9bd85', '#a98445', '#5b2b25', '#2c221c'],
       mood: 'Ivory silk and antique gold. Romantic and timeless.',
       intro: 'A sealed ivory envelope with your monogram pressed into a wax seal, over a looping silk animation. The flap lifts and the card slides out.',
       best: ['Church and ballroom weddings', 'Gold, champagne or ivory motifs', 'Couples with a monogram'] },
-    { id: 'verdant', folder: 'Verdant', name: 'Verdant', style: 'Garden', font: "'Fraunces',serif", sw: ['#f5f2e7', '#c9d1b4', '#8a9a6b', '#3f4a2c', '#b39256'],
+    { id: 'verdant', folder: 'Verdant', etsy: 'https://www.etsy.com/listing/4642405344', name: 'Verdant', style: 'Garden', font: "'Fraunces',serif", sw: ['#f5f2e7', '#c9d1b4', '#8a9a6b', '#3f4a2c', '#b39256'],
       mood: 'Sage, olive and linen. Soft and botanical.',
       intro: 'An olive pocket folder wrapped in a vellum band. The band slips away, the cover swings open and the card rises from the pocket.',
       best: ['Garden, farm and outdoor weddings', 'Sage, olive or green motifs', 'Relaxed, natural feel'] },
-    { id: 'atelier', folder: 'Atelier', name: 'Atelier', style: 'Modern', font: "'Bodoni Moda',serif", sw: ['#efe9e1', '#d9c6ae', '#b5643c', '#8f4a2a', '#1d1b19'],
+    { id: 'atelier', folder: 'Atelier', etsy: 'https://www.etsy.com/listing/4642419129', name: 'Atelier', style: 'Modern', font: "'Bodoni Moda',serif", sw: ['#efe9e1', '#d9c6ae', '#b5643c', '#8f4a2a', '#1d1b19'],
       mood: 'Bone, charcoal and terracotta. Editorial and bold.',
       intro: 'A charcoal folio with a terracotta lining. The side flap opens and a photo card slides out like a magazine cover.',
       best: ['City, restaurant and gallery venues', 'Black-tie or modern couples', 'Photo-led storytelling'] },
@@ -407,7 +410,8 @@ dialog.inq{border-radius:6px}
           <h3>The opening</h3><p class="mood" style="margin:0">${esc(t.intro)}</p>
           <h3>Perfect for</h3><ul>${t.best.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
           <div class="acts">
-            <button type="button" class="cta" data-inq="${t.id}">Inquire about this design</button>
+            <a class="cta" href="${t.etsy}" target="_blank" rel="noopener">Get ${esc(t.name)} on Etsy</a>
+            <button type="button" class="cta ghost" data-inq="${t.id}">Inquire about this design</button>
             <a class="cta ghost" href="${demo(t, `?guest=${encodeURIComponent(SHOP.demoGuest)}`)}">Open live demo</a>
             <a class="cta ghost" href="${demo(t, '?skipintro')}">Skip the opening</a>
           </div>
