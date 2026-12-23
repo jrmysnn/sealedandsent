@@ -178,6 +178,8 @@ window.WEDDING = {
      Rename any place on the map. Set a place to false to hide it
      (its section disappears too). */
   quest: {
+    // map look: 'vellum' (inked, old-school adventure map) or 'classic' (bright storybook colors)
+    style: 'vellum',
     realm: 'The Realm of James & Sophia',
     welcome: 'Our quest begins',
     howTo: 'Walk with W A S D or the arrow keys. On a phone, tap where you want to go. Walk up to a place to step inside.',

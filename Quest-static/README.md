@@ -23,6 +23,7 @@ Guests who just want the facts can open the **Quest log** and jump straight to a
 **To make it yours:** edit `config.js` only. Your names, date, venues, schedule, RSVP,
 seating and the place names on the map (`quest.places`) all live there.
 Set a place to `false` to remove it from the map.
+The map comes as an inked, old-school adventure map. For bright storybook colors instead, set `quest.style` to `'classic'`.
 
 **Handy links**
 - `yoursite.com/?guest=Olivia` greets a guest by name
