@@ -43,6 +43,8 @@
   // The sea: everything right of this coast line
   const coastX = (y) => 2520 + 70 * Math.sin(y / 170) + 30 * Math.sin(y / 61) - (y > 1150 ? (y - 1150) * 0.55 : 0);
   const inSea = (x, y) => x > coastX(y) + 10;
+  // where the couple stands to enter a place (pulled back onto land for places by the shore)
+  const doorOf = (p) => { let x = p.x - 10; const y = p.y + 95; while (inSea(x + 20, y) && x > 60) x -= 10; return { x, y }; };
   const ROAD = ['tower', 'chapel', 'library', 'guild', 'board', 'seer', 'inn'];
 
   const INK = '#3a2614';
@@ -286,7 +288,7 @@
     $('.place-body', d).scrollTop = 0;
   }
   function travel(p) {
-    const go = () => { pos.x = p.x - 10; pos.y = p.y + 95; trail.length = 0; panOff = { x: 0, y: 0 }; place(true); openPlace(p); };
+    const go = () => { const d = doorOf(p); pos.x = d.x; pos.y = d.y; trail.length = 0; panOff = { x: 0, y: 0 }; place(true); openPlace(p); };
     if (reduce) return go();
     document.body.classList.add('fade'); setTimeout(() => { go(); document.body.classList.remove('fade'); }, 380);
   }
@@ -319,7 +321,7 @@
     if (!drag) return;
     const d = drag; drag = null; vp.classList.remove('dragging');
     if (d.moved) return;
-    if (d.pin) { const p = PLACES.find((q) => q.id === d.pin.dataset.id); target = { x: p.x - 10, y: p.y + 95 }; pendingOpen = p; panOff = { x: 0, y: 0 }; return; }
+    if (d.pin) { const p = PLACES.find((q) => q.id === d.pin.dataset.id); target = doorOf(p); pendingOpen = p; panOff = { x: 0, y: 0 }; return; }
     const r = world.getBoundingClientRect();
     target = { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale }; pendingOpen = null; panOff = { x: 0, y: 0 };
     ping(target.x, target.y);
@@ -361,7 +363,7 @@
     hero.style.zIndex = Math.round(pos.y) + 2;
     miniDot.style.left = (pos.x / W * 100) + '%'; miniDot.style.top = (pos.y / H * 100) + '%';
   }
-  let last = performance.now(), hudT = -1e9;
+  let last = performance.now(), hudT = -1e9, stepped = false;
   const hudDays = $('[data-hud-days]');
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -374,11 +376,12 @@
     }
     moving = !!(vx || vy) && !opened && !introOn;
     if (moving) {
+      if (!stepped) { stepped = true; clearTimeout(toastT); $('#toast').classList.remove('on'); }
       const m = Math.hypot(vx, vy); vx /= m; vy /= m;
       let nx = pos.x + vx * SPEED * dt, ny = pos.y + vy * SPEED * dt;
       nx = Math.max(60, Math.min(W - 60, nx)); ny = Math.max(120, Math.min(H - 40, ny));
       if (inSea(nx, ny)) { if (!inSea(nx, pos.y)) ny = pos.y; else if (!inSea(pos.x, ny)) nx = pos.x; else { nx = pos.x; ny = pos.y; target = null; } }
-      if (nx === pos.x && ny === pos.y && target) target = null;
+      if (nx === pos.x && ny === pos.y && target) { target = null; if (pendingOpen && Math.hypot(pendingOpen.x - pos.x, pendingOpen.y + 30 - pos.y) < 200) { const p = pendingOpen; pendingOpen = null; openPlace(p); } }
       pos.x = nx; pos.y = ny;
       if (Math.abs(vx) > 0.2) face = vx > 0 ? 1 : -1;
       trail.push({ x: pos.x, y: pos.y, f: face }); if (trail.length > 400) trail.shift();
@@ -417,12 +420,12 @@
     introOn = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 900);
     document.documentElement.classList.remove('locked');
     const guest = params.get('guest');
-    if (!deep) setTimeout(() => toast(guest ? `Welcome, ${guest}! ${touch ? 'Tap the map' : 'Use W A S D'} to explore.` : (touch ? 'Tap anywhere to walk. Tap a place to step inside.' : 'Walk with W A S D or the arrow keys. Press E at a place.'), 5200), 500);
+    if (!deep) setTimeout(() => !stepped && toast(guest ? `Welcome, ${guest}! ${touch ? 'Tap the map' : 'Use W A S D'} to explore.` : (touch ? 'Tap anywhere to walk. Tap a place to step inside.' : 'Walk with W A S D or the arrow keys. Press E at a place.'), 5200), 500);
     vp.focus({ preventScroll: true });
   }
   if (deep || params.has('skipintro') || C.invitation?.showIntro === false) {
     intro.remove(); introOn = false;
-    if (deep) { const p = PLACES.find((q) => q.id === deep); if (p) { pos.x = p.x - 10; pos.y = p.y + 95; setTimeout(() => openPlace(p), 200); } }
+    if (deep) { const p = PLACES.find((q) => q.id === deep); if (p) { const d = doorOf(p); pos.x = d.x; pos.y = d.y; setTimeout(() => openPlace(p), 200); } }
   } else {
     document.documentElement.classList.add('locked');
     const seal = $('#seal');
