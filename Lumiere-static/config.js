@@ -13,8 +13,8 @@ window.WEDDING = {
     hashtag: '#JamesAndSophiaSayIDo',
   },
 
-  // Ceremony start, with your time zone offset (+08:00 = Philippines/Singapore, -05:00 = New York …)
-  date: '2027-06-12T15:00:00+08:00',
+  // Ceremony start, with your time zone offset (-04:00 = New York in summer, -07:00 = Los Angeles in summer, +08:00 = Manila …)
+  date: '2027-06-12T15:00:00-04:00',
   dateText: 'Saturday, June 12, 2027',
   dateShort: '06 · 12 · 2027',
   timeText: '3:00 in the afternoon',
@@ -41,7 +41,7 @@ window.WEDDING = {
   invitation: {
     showIntro: true,                 // false hides the envelope opening
     eyebrow: 'Together with their families',
-    line1: 'request the honour of your presence',
+    line1: 'request the honor of your presence',
     line2: 'as they celebrate their marriage',
     openLabel: 'Open your invitation',
     enterLabel: 'Enter',
@@ -56,17 +56,17 @@ window.WEDDING = {
   venue: {
     ceremony: {
       label: 'Ceremony',
-      name: 'Chapel of Our Lady of the Garden',
+      name: 'St. Philip\'s Church',
       time: '3:00 PM',
-      address: '24 Acacia Lane, Tagaytay City',
-      mapUrl: 'https://maps.google.com/?q=Tagaytay+City',
+      address: '142 Church Street, Charleston, SC',
+      mapUrl: 'https://maps.google.com/?q=142+Church+Street+Charleston+SC',
     },
     reception: {
       label: 'Reception',
-      name: 'The Glasshouse at Hillcrest',
+      name: 'The Magnolia Room at Lowndes Grove',
       time: '5:30 PM',
-      address: 'Hillcrest Estate, Tagaytay City',
-      mapUrl: 'https://maps.google.com/?q=Tagaytay+City',
+      address: '266 St. Margaret Street, Charleston, SC',
+      mapUrl: 'https://maps.google.com/?q=Lowndes+Grove+Charleston+SC',
     },
   },
 
@@ -87,7 +87,7 @@ window.WEDDING = {
 
   dressCode: {
     title: 'Formal attire',
-    text: 'We would love to see you in our wedding colours. Please avoid white and ivory.',
+    text: 'We would love to see you in our wedding colors. Please avoid white and ivory.',
     palette: [
       { name: 'Champagne', hex: '#D8C3A0' },
       { name: 'Antique gold', hex: '#B8955A' },
@@ -97,13 +97,13 @@ window.WEDDING = {
     ],
   },
 
-  gifts: 'Your presence is the greatest gift. If you wish to honour us further, a contribution toward our first home would be warmly appreciated.',
+  gifts: 'Your presence is the greatest gift. If you wish to honor us further, a contribution toward our first home would be warmly appreciated.',
 
   people: [
     { group: 'Parents of the groom', names: ['Robert Bennett', 'Linda Bennett'] },
     { group: 'Parents of the bride', names: ['Richard Carter', 'Susan Carter'] },
-    { group: 'Best man & maid of honour', names: ['Michael Bennett', 'Olivia Carter'] },
-    { group: 'Principal sponsors', names: ['Thomas & Karen Mitchell', 'David & Laura Hayes', 'William & Nancy Brooks'] },
+    { group: 'Best man & maid of honor', names: ['Michael Bennett', 'Olivia Carter'] },
+    { group: 'Honored guests', names: ['Thomas & Karen Mitchell', 'David & Laura Hayes', 'William & Nancy Brooks'] },
   ],
 
   gallery: [
@@ -119,7 +119,7 @@ window.WEDDING = {
     { q: 'Can I bring a plus one?', a: 'Your invitation shows the number of seats reserved for you. Please let us know in your RSVP.' },
     { q: 'Are children welcome?', a: 'We love your little ones, but our celebration is adults only, except for our flower girls and ring bearer.' },
     { q: 'Is there parking?', a: 'Yes, free parking is available at both the chapel and the reception venue.' },
-    { q: 'When should I RSVP by?', a: 'Kindly reply by May 1, 2027 so we can finalise seating.' },
+    { q: 'When should I RSVP by?', a: 'Kindly reply by May 1, 2027 so we can finalize seating.' },
   ],
 
   /* ---------- RSVP ----------
@@ -138,11 +138,6 @@ window.WEDDING = {
     thanksNo: 'Thank you for letting us know. You will be dearly missed.',
   },
 
-  /* ---------- QR seating ----------
-     Guests scan the QR code at the entrance (or on their place card) and type their name.
-     Personal QR codes link to ?guest=Name#seating and show the table straight away.
-     Print all codes from qr-kit.html. */
-
   // REGISTRY — leave items empty ([]) to hide the whole section.
   registry: {
     intro: 'Having you with us is the greatest gift. If you would like to give something more, we are registered here.',
@@ -157,7 +152,7 @@ window.WEDDING = {
   stay: {
     intro: 'We have set aside rooms close to the venue for our guests.',
     hotels: [
-      { name: 'Hillcrest Garden Hotel', label: 'Room block', address: '5 minutes from the reception', note: 'Mention the Bennett–Carter wedding for our group rate. Book by May 1, 2027.', url: '' },
+      { name: 'The Harbor View Inn', label: 'Room block', address: '5 minutes from the reception', note: 'Mention the Bennett–Carter wedding for our group rate. Book by May 1, 2027.', url: '' },
       { name: 'The Ridge Inn', label: 'Also nearby', address: '10 minutes from the chapel', note: 'A cozy option with free parking and breakfast.', url: '' },
     ],
     tips: [
@@ -166,13 +161,17 @@ window.WEDDING = {
       { q: 'Getting between venues', a: 'A shuttle will run from the chapel to the reception after the ceremony.' },
     ],
   },
+  /* ---------- QR seating ----------
+     Guests scan the QR code at the entrance (or on their place card) and type their name.
+     Personal QR codes link to ?guest=Name#seating and show the table straight away.
+     Print all codes from qr-kit.html. */
   seating: {
     intro: 'Scan the code at the entrance or type your name to find your table.',
     foundText: 'Welcome,',
     tables: [
       { table: '1', name: 'Family of the groom', guests: ['Robert Bennett', 'Linda Bennett', 'Michael Bennett', 'Emily Bennett', 'Daniel Bennett', 'Abigail Bennett'] },
       { table: '2', name: 'Family of the bride', guests: ['Richard Carter', 'Susan Carter', 'Olivia Carter', 'Ethan Carter', 'Claire Carter', 'Noah Carter'] },
-      { table: '3', name: 'Sponsors', guests: ['Thomas Mitchell', 'Karen Mitchell', 'David Hayes', 'Laura Hayes', 'William Brooks', 'Nancy Brooks'] },
+      { table: '3', name: 'Honored guests', guests: ['Thomas Mitchell', 'Karen Mitchell', 'David Hayes', 'Laura Hayes', 'William Brooks', 'Nancy Brooks'] },
       { table: '4', name: 'University friends', guests: ['Tyler Morgan', 'Hannah Foster', 'Ryan Cooper', 'Madison Reed', 'Lauren Price', 'Brandon Hughes'] },
       { table: '5', name: 'Work family', guests: ['Jessica Turner', 'Kevin Parker', 'Megan Ward', 'Joshua Collins', 'Ashley Gray', 'Justin Rogers'] },
       { table: '6', name: 'Childhood friends', guests: ['Chloe Sanders', 'Nathan Ross', 'Taylor Jenkins', 'Caleb Russell', 'Sam Murphy', 'Molly Sullivan'] },

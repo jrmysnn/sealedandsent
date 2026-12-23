@@ -9,7 +9,7 @@ Works on any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, any w
 | Feature | Where |
 |---|---|
 | Invitation intro: a sealed ivory envelope with a wax-seal monogram over a soft looping silk video. The flap lifts, the card slides out and comes forward | top of `index.html` |
-| Personal greeting ("Dear Maria") from the link | `?guest=Name` |
+| Personal greeting ("Dear Olivia") from the link | `?guest=Name` |
 | Live countdown + walking bride & groom that meet on the day | `#countdown` |
 | Story, venues, schedule, dress code palette, gifts, entourage, FAQ | sections in `index.html` |
 | Your monogram, drawn automatically from your initials (seal, header, closing, browser tab) | `couple.initials` in `config.js` |
@@ -20,18 +20,27 @@ Works on any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, any w
 | QR-code seating lookup | `#seating` |
 | Printable QR kit: entrance sign, table cards, guest place cards, personal invite links | `qr-kit.html` |
 | Add to calendar (.ics and Google Calendar) | buttons |
+| Fill-in-the-form editor with live preview, no code needed | `edit-my-website.html` |
 
-## 1. Edit your details (5 minutes)
+## 1. Edit your details (5 minutes, no code)
 
-Open **`config.js`** in any text editor. Every name, date, venue, schedule item, photo, FAQ, RSVP option and seat lives there. Save and refresh the page.
+Double-click **`edit-my-website.html`**. It opens a simple form with your website live beside it. Type your names, pick your date, add photos, registry, hotels and seating, and watch the preview change as you go.
 
-- `date` uses your time zone offset, for example `'2027-06-12T15:00:00+08:00'`.
+1. Click **Connect my folder** and choose this folder (the one with `index.html`). Your browser asks once for permission.
+2. Make your changes. New photos are resized and copied into `assets/` for you.
+3. Click **Save changes**. Your old settings are kept in `config-backup.js`.
+
+Use Chrome or Edge on a computer for one-click saving. In Safari or Firefox, **Save** downloads a new `config.js` (and any new photos) for you to drop into this folder.
+
+Prefer editing by hand? Everything lives in **`config.js`**. Open it in any text editor, save and refresh the page.
+
+- `date` uses your time zone offset, for example `'2027-06-12T15:00:00-04:00'`. The editor works this out for you.
 - `walkingCouple.days` is how many days before the wedding the couple start walking toward each other.
 - Text inside quotes can contain anything except an unescaped `'`. Write `’` or `\'` for apostrophes.
 
 ## 2. Your monogram, photos and video
 
-**Monogram:** nothing to design. Type your initials in `couple.initials` (for example `'E & L'`) and the monogram on the seal, header, closing and browser tab is drawn for you in this design's fonts and colour. To change its colour, edit `monogramStyle.color`. To use your own artwork instead, put a transparent PNG in `assets/` and set `monogram: 'assets/your-file.png'`.
+**Monogram:** nothing to design. Type your initials in `couple.initials` (for example `'E & L'`) and the monogram on the seal, header, closing and browser tab is drawn for you in this design's fonts and color. To change its color, edit `monogramStyle.color`. To use your own artwork instead, put a transparent PNG in `assets/` and set `monogram: 'assets/your-file.png'`.
 
 **Photos:** put your files in `assets/` and update the paths in `config.js` (`heroPhoto`, `featurePhoto`, `rsvpPhoto`, `gallery`). Portrait photos around 1200×1800 px work best.
 
@@ -42,9 +51,9 @@ Open **`config.js`** in any text editor. Every name, date, venue, schedule item,
 - `registry.items`: one line per registry, with a name, a short note and the link. Leave the list empty (`items: []`) to hide the Registry section and its menu link.
 - `stay.hotels`: hotels or room blocks, with a note for the group code and booking deadline. `stay.tips`: short questions and answers about the airport, parking or shuttles. Leave both empty to hide Travel & stay.
 
-## 3. Colours and fonts
+## 3. Colors and fonts
 
-Colours are at the top of `css/style.css` (`:root { … }`). You can also override them from `config.js`, for example:
+Colors are at the top of `css/style.css` (`:root { … }`). You can also override them from `config.js`, for example:
 
 ```js
 theme: { gold: '#9c7a45', ivory: '#f7f2ea' },
