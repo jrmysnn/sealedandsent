@@ -8,7 +8,19 @@
 (() => {
   'use strict';
 
-  const C = window.WEDDING || {};
+  // The editor (edit-my-website.html) previews unsaved changes by passing them in window.name.
+  // Only inside the editor's preview frame; replies are never sent from a preview.
+  const C = (() => {
+    try {
+      if (window.top !== window && /[?&]preview=/.test(location.search) && window.name.startsWith('ss-preview:')) {
+        const P = JSON.parse(window.name.slice(11));
+        P.rsvp = { ...(P.rsvp || {}), provider: 'demo', endpoint: '' };
+        if (P.seating) delete P.seating.source;
+        return P;
+      }
+    } catch (e) { /* fall back to config.js */ }
+    return window.WEDDING || {};
+  })();
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const params = new URLSearchParams(location.search);
