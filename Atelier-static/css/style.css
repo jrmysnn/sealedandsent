@@ -283,3 +283,6 @@ h2 em { font-style: italic; color: var(--clay); }
   .qr-frame { width: 150px; }
   .footer { flex-direction: column; gap: .4rem; align-items: center; }
 }
+/* Registry + travel chapters */
+.ch-registry .venues, .ch-stay .venues { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ch-registry .lead, .ch-stay .lead { margin: 0 0 1.6rem; max-width: 46ch; }

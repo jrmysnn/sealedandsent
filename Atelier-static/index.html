@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1d1b19" />
   <meta name="description" content="" />
   <title>Our Wedding</title>
-  <link rel="icon" type="image/png" href="assets/brand-monogram.png" />
+  <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -61,6 +61,8 @@
       <a href="#gallery"><small>03</small> Gallery</a>
       <a href="#rsvp"><small>04</small> RSVP</a>
       <a href="#seating"><small>05</small> Seating</a>
+      <a href="#registry" data-show-if="registry.items"><small>07</small> Registry</a>
+      <a href="#stay" data-show-if="stay.hotels|stay.tips"><small>08</small> Travel</a>
     </nav>
   </header>
 
@@ -108,6 +110,10 @@
     <!-- MONOGRAM FILM (uses introVideo from config.js) -->
     <section class="film" data-show-if="introVideo" aria-label="Monogram animation">
       <video data-src="introVideo" data-poster="introPoster" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="film-names" data-show-if="film.showNames" aria-hidden="true">
+        <img data-src="monogram" alt="" />
+        <p><span data-text="couple.first"></span><em>&amp;</em><span data-text="couple.second"></span></p>
+      </div>
     </section>
 
     <section class="chapter" id="story">
@@ -194,6 +200,14 @@
       <div class="ch-main"><div class="faqs" data-render="faq"></div></div>
     </section>
 
+    <section class="chapter ch-registry" id="registry" data-show-if="registry.items">
+      <div class="ch-side"><span class="ch-no">07</span><h2>The<br /><em>registry</em></h2></div>
+      <div class="ch-main"><p class="lead" data-text="registry.intro"></p><div class="venues" data-render="registry"></div></div>
+    </section>
+    <section class="chapter ch-stay" id="stay" data-show-if="stay.hotels|stay.tips">
+      <div class="ch-side"><span class="ch-no">08</span><h2>Travel<br /><em>&amp; stay</em></h2></div>
+      <div class="ch-main"><p class="lead" data-text="stay.intro"></p><div class="venues" data-render="hotels"></div><div class="faqs" data-render="tips"></div></div>
+    </section>
     <section class="closing">
       <img class="closing-mono" data-src="monogram" alt="" />
       <h2><span data-text="couple.first"></span> <em>&amp;</em> <span data-text="couple.second"></span></h2>

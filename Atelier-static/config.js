@@ -21,10 +21,15 @@ window.WEDDING = {
   durationHours: 7,                  // used for the calendar invite
 
   // Your logo and the looping intro video (replace the files in /assets or point to new ones)
-  monogram: 'assets/brand-monogram.png',
-  introVideo: 'assets/monogram-loop.mp4',
-  introPoster: 'assets/monogram-loop-poster.jpg',
-  introBackdrop: 'assets/monogram-silk.mp4', // same loop without the names, used behind the envelope
+  // Your monogram. Leave this empty ('') and it is drawn from couple.initials
+  // in this design's fonts, so it always matches your names.
+  // Or use your own transparent PNG: monogram: 'assets/my-monogram.png',
+  monogram: '',
+  monogramStyle: { color: '#b5643c', ring: true },
+  introVideo: 'assets/silk.mp4',   // a soft silk loop; your names are written over it (film.showNames)
+  introPoster: 'assets/silk-poster.jpg',
+  film: { showNames: true },               // set false if your own video already shows your names
+  introBackdrop: 'assets/silk.mp4',          // soft silk loop behind the envelope
   heroPhoto: 'assets/close-together.jpg',
   featurePhoto: 'assets/kiss-and-bouquet.jpg',
   rsvpPhoto: 'assets/hands-and-bouquet.jpg',
@@ -137,6 +142,30 @@ window.WEDDING = {
      Guests scan the QR code at the entrance (or on their place card) and type their name.
      Personal QR codes link to ?guest=Name#seating and show the table straight away.
      Print all codes from qr-kit.html. */
+
+  // REGISTRY — leave items empty ([]) to hide the whole section.
+  registry: {
+    intro: 'Having you with us is the greatest gift. If you would like to give something more, we are registered here.',
+    items: [
+      { name: 'Zola', note: 'Our main registry, for the home we are building together.', url: 'https://www.zola.com/' },
+      { name: 'Amazon', note: 'A few everyday favorites.', url: 'https://www.amazon.com/wedding' },
+      { name: 'Honeymoon fund', label: 'Experiences', note: 'Help us toward a week on the Amalfi Coast.', url: '' },
+    ],
+  },
+
+  // TRAVEL & STAY — leave hotels and tips empty ([]) to hide the whole section.
+  stay: {
+    intro: 'We have set aside rooms close to the venue for our guests.',
+    hotels: [
+      { name: 'Hillcrest Garden Hotel', label: 'Room block', address: '5 minutes from the reception', note: 'Mention the Bennett–Carter wedding for our group rate. Book by May 1, 2027.', url: '' },
+      { name: 'The Ridge Inn', label: 'Also nearby', address: '10 minutes from the chapel', note: 'A cozy option with free parking and breakfast.', url: '' },
+    ],
+    tips: [
+      { q: 'Nearest airport', a: 'Fly into the closest major airport and allow about 90 minutes to drive to the venue.' },
+      { q: 'Parking', a: 'Free parking is available at both the chapel and the reception.' },
+      { q: 'Getting between venues', a: 'A shuttle will run from the chapel to the reception after the ceremony.' },
+    ],
+  },
   seating: {
     intro: 'Scan the code at the entrance or type your name to find your table.',
     foundText: 'Welcome,',
