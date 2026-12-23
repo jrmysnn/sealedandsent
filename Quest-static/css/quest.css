@@ -28,6 +28,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .viewport.dragging { cursor: grabbing; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .world svg.map { display: block; }
+.world .map-art { display: block; width: 2800px; height: 1900px; background: radial-gradient(ellipse at 50% 48%, #e6d3a6, #c9a86f 75%, #6e4a22); }
+.style-classic .world .map-art { background: radial-gradient(ellipse at 50% 48%, #f1e3c0, #e5cf9f 70%, #c9a66c); }
+.world .map-live { position: absolute; left: 0; top: 0; pointer-events: none; }
 .vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px 40px rgba(40, 22, 8, .55); }
 .wave { animation: bob 3.2s ease-in-out infinite; }
 .wave:nth-of-type(3n) { animation-delay: -1.1s; } .wave:nth-of-type(3n+1) { animation-delay: -2.2s; }
@@ -108,7 +111,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .questlog .done b { text-decoration: line-through; text-decoration-color: rgba(142, 42, 30, .6); }
 
 .minimap { position: fixed; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 20; width: 190px; aspect-ratio: 2800 / 1900; border: 2px solid var(--ink); box-shadow: 0 0 0 3px #f6ead0, 0 0 0 4.5px var(--gold), 0 8px 20px rgba(0, 0, 0, .4); overflow: hidden; cursor: pointer; background: var(--parch); }
-#mini-inner svg { width: 100%; height: 100%; display: block; }
+#mini-inner svg, #mini-inner canvas { width: 100%; height: 100%; display: block; }
 #mini-inner text { display: none; }
 .mini-pin, #mini-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--crimson); border: 1px solid #fff3dc; }
 .mini-pin.done { background: var(--gold); }
@@ -262,3 +265,9 @@ dialog.place::backdrop { background: rgba(14, 9, 5, .72); backdrop-filter: blur(
   .toast { bottom: 190px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* style previews */
+.style-vellum .place-pin > svg { filter: saturate(.85) sepia(.15); }
+.style-vellum .place-pin .label { background: linear-gradient(#e9d7ad, #d9c08c); border: 2px solid #24160a; box-shadow: 0 0 0 3px #d9c08c, 0 0 0 4.5px #24160a, 0 6px 12px rgba(30,15,5,.35); border-radius: 2px; }
+.style-vellum .place-pin .label b { color: #24160a; }
+.style-vellum .place-pin .label small { color: #5a3a1e; }
+.style-vellum .place-pin .marker { background: radial-gradient(circle at 50% 40%, #a8452c, #7a2a1a 60%, #4a160c); color: #f2e2bc; text-shadow: 0 1px 0 #24160a; }
