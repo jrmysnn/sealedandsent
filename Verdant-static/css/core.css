@@ -63,3 +63,15 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Names over the monogram film (used with the plain silk loop) */
+.film { position: relative; }
+.film-names { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; text-align: center; pointer-events: none; color: var(--mono-color, #a98445); }
+.film-names img { width: clamp(96px, 17vw, 190px); height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,.12)); }
+.film-names p { margin: 0; font-family: var(--display, var(--serif, Georgia, serif)); font-size: clamp(1rem, 2.6vw, 1.9rem); letter-spacing: .32em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(255,255,255,.55); }
+.film-names p em { font-style: normal; padding: 0 .35em; }
+
+/* Registry and travel cards reuse the venue card look */
+.w-venue-note { font-size: .95em; opacity: .85; margin: .4rem 0 0; }
+.registry .venues, .stay .venues, .ch-registry .venues, .ch-stay .venues { margin-bottom: 2rem; }
+.stay .faqs, .ch-stay .faqs { margin-top: 1rem; }

@@ -29,13 +29,65 @@
     $$('[data-src]').forEach((n) => { const v = get(n.dataset.src); if (v) n.src = v; else if (n.dataset.optional != null) n.remove(); });
     $$('[data-poster]').forEach((n) => { const v = get(n.dataset.poster); if (v) n.poster = v; });
     $$('[data-href]').forEach((n) => { const v = get(n.dataset.href); if (v) n.href = v; else if (n.dataset.optional != null) n.remove(); });
-    $$('[data-show-if]').forEach((n) => { const v = get(n.dataset.showIf); if (!v || (Array.isArray(v) && !v.length)) n.remove(); });
+    $$('[data-show-if]').forEach((n) => { const has = n.dataset.showIf.split('|').some((k) => { const v = get(k.trim()); return v && !(Array.isArray(v) && !v.length); }); if (!has) n.remove(); });
     const title = `${C.couple?.first} & ${C.couple?.second} · ${C.dateText}`;
     document.title = title;
     const meta = $('meta[name="description"]');
     if (meta) meta.content = `${C.couple?.first} & ${C.couple?.second} are getting married on ${C.dateText}. ${C.venue?.ceremony?.name || ''}`;
     if (C.monogram) { const icon = $('link[rel="icon"]'); if (icon) icon.href = C.monogram; }
     if (guestName) $$('[data-guest-name]').forEach((n) => { n.textContent = guestName; n.closest('[data-guest-greeting]')?.removeAttribute('hidden'); });
+  }
+
+
+  /* ---------- Monogram drawn from the couple's initials ----------
+   * Used when config.js leaves `monogram` empty. It draws couple.initials
+   * in the design's own fonts and colour, so the seal, header and closing
+   * always match the couple's names. Set `monogram` to a PNG to use your own. */
+  const monoTargets = () => $$('[data-src="monogram"]');
+  function autoMonogram() {
+    if (C.monogram) return;
+    const css = getComputedStyle(document.documentElement);
+    const v = (k) => css.getPropertyValue(k).trim();
+    const M = C.monogramStyle || {};
+    const color = M.color || v('--gold') || '#a98445';
+    const font = M.font || v('--display') || v('--serif') || 'Georgia, serif';
+    const ampFont = M.ampFont || v('--script') || font;
+    document.documentElement.style.setProperty('--mono-color', color);
+    const raw = String(C.couple?.initials || `${(C.couple?.first || ' ')[0]} & ${(C.couple?.second || ' ')[0]}`);
+    const parts = raw.split(/&|\+| and /i).map((x) => x.trim()).filter(Boolean);
+    const a = (parts[0] || '').toUpperCase(), b = (parts[1] || '').toUpperCase();
+    const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const mix = (c, t, k) => `rgb(${c.map((x, i) => Math.round(x + (t[i] - x) * k)).join(',')})`;
+    const draw = () => {
+      const S = 640, cv = document.createElement('canvas'); cv.width = cv.height = S;
+      const g = cv.getContext('2d');
+      let base; try { base = hex(color); } catch (e) { base = [169, 132, 69]; }
+      const grad = g.createLinearGradient(0, 80, S, S - 80);
+      grad.addColorStop(0, mix(base, [255, 255, 255], .25)); grad.addColorStop(.4, mix(base, [0, 0, 0], .05)); grad.addColorStop(.62, mix(base, [255, 255, 255], .3)); grad.addColorStop(1, mix(base, [0, 0, 0], .18));
+      g.strokeStyle = grad; g.fillStyle = grad;
+      if (M.ring !== false) {
+        g.lineWidth = 7; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 14, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 2.4; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 30, 0, Math.PI * 2); g.stroke();
+      }
+      const big = 250, amp = 200, wt = M.weight || 500;
+      g.textBaseline = 'alphabetic';
+      g.font = `${wt} ${big}px ${font}`; const wa = g.measureText(a).width, wb = g.measureText(b).width;
+      g.font = `400 ${amp}px ${ampFont}`; const wm = b ? g.measureText('&').width : 0;
+      const gap = b ? 6 : 0, total = wa + wm + wb + gap * 2, fit = Math.min(1, 430 / total);
+      g.save(); g.translate(S / 2, S / 2 + big * .34 * fit); g.scale(fit, fit);
+      let x = -total / 2;
+      g.font = `${wt} ${big}px ${font}`; g.fillText(a, x, 0); x += wa + gap;
+      if (b) { g.font = `400 ${amp}px ${ampFont}`; g.fillText('&', x, -big * .06); x += wm + gap; g.font = `${wt} ${big}px ${font}`; g.fillText(b, x, 0); }
+      g.restore();
+      const url = cv.toDataURL('image/png');
+      monoTargets().forEach((n) => { n.src = url; });
+      const icon = $('link[rel="icon"]'); if (icon) icon.href = url;
+    };
+    draw();
+    if (document.fonts) {
+      Promise.all([document.fonts.load(`400 100px ${font}`, a + b), document.fonts.load(`400 100px ${ampFont}`, '&')]).then(draw, draw);
+      document.fonts.ready.then(draw);
+    }
   }
 
   /* ---------- Intro invitation ---------- */
@@ -148,6 +200,25 @@
     });
     $$('[data-render="story"]').forEach((box) => {
       (C.story || []).forEach((s) => box.append(el('article', 'w-story', `<span class="w-story-when">${esc(s.when)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>`)));
+    });
+
+    $$('[data-render="registry"]').forEach((box) => {
+      (C.registry?.items || []).forEach((r) => box.append(el('article', 'w-venue w-gift', `
+          <span class="w-venue-kind">${esc(r.label || C.labels?.registry || 'Registry')}</span>
+          <h3>${esc(r.name)}</h3>
+          ${r.note ? `<p class="w-venue-address">${esc(r.note)}</p>` : ''}
+          ${r.url ? `<a class="w-venue-map" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.linkText || C.labels?.viewRegistry || 'View registry')} <span aria-hidden="true">↗</span></a>` : ''}`)));
+    });
+    $$('[data-render="hotels"]').forEach((box) => {
+      (C.stay?.hotels || []).forEach((h) => box.append(el('article', 'w-venue w-hotel', `
+          <span class="w-venue-kind">${esc(h.label || C.labels?.hotel || 'Where to stay')}</span>
+          <h3>${esc(h.name)}</h3>
+          ${h.address ? `<p class="w-venue-address">${esc(h.address)}</p>` : ''}
+          ${h.note ? `<p class="w-venue-note">${esc(h.note)}</p>` : ''}
+          ${h.url ? `<a class="w-venue-map" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.linkText || C.labels?.bookRoom || 'Book a room')} <span aria-hidden="true">↗</span></a>` : ''}`)));
+    });
+    $$('[data-render="tips"]').forEach((box) => {
+      (C.stay?.tips || []).forEach((f) => box.append(el('details', 'w-faq', `<summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>`)));
     });
     gallery();
   }
@@ -349,7 +420,7 @@
   window.WeddingCore = { qrSvg, seatUrl, norm, esc };
 
   document.addEventListener('DOMContentLoaded', () => {
-    bind(); intro(); lists(); countdown(); calendar(); rsvp(); loadSeating(); ui();
+    autoMonogram(); bind(); intro(); lists(); countdown(); calendar(); rsvp(); loadSeating(); ui();
     if (location.hash === '#seating' || location.hash === '#rsvp') {
       document.querySelector('[data-intro]')?.setAttribute('hidden', '');
       document.documentElement.classList.remove('intro-lock');

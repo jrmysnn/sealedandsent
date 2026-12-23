@@ -8,10 +8,13 @@ Works on any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, any w
 
 | Feature | Where |
 |---|---|
-| Invitation intro: a sealed ivory envelope with a wax-seal monogram over the looping silk monogram video. The flap lifts, the card slides out and comes forward | top of `index.html` |
+| Invitation intro: a sealed ivory envelope with a wax-seal monogram over a soft looping silk video. The flap lifts, the card slides out and comes forward | top of `index.html` |
 | Personal greeting ("Dear Maria") from the link | `?guest=Name` |
 | Live countdown + walking bride & groom that meet on the day | `#countdown` |
 | Story, venues, schedule, dress code palette, gifts, entourage, FAQ | sections in `index.html` |
+| Your monogram, drawn automatically from your initials (seal, header, closing, browser tab) | `couple.initials` in `config.js` |
+| Registry links (Zola, Amazon, honeymoon fund…) | `registry` in `config.js` |
+| Travel & stay: hotel room blocks plus airport, parking and shuttle tips | `stay` in `config.js` |
 | Photo gallery with lightbox | `#gallery` |
 | RSVP form (Google Sheets, Formspree, email or demo) | `#rsvp` |
 | QR-code seating lookup | `#seating` |
@@ -26,9 +29,18 @@ Open **`config.js`** in any text editor. Every name, date, venue, schedule item,
 - `walkingCouple.days` is how many days before the wedding the couple start walking toward each other.
 - Text inside quotes can contain anything except an unescaped `'`. Write `’` or `\'` for apostrophes.
 
-## 2. Replace the photos, logo and video
+## 2. Your monogram, photos and video
 
-Put your files in `assets/` and update the paths in `config.js` (`heroPhoto`, `featurePhoto`, `rsvpPhoto`, `gallery`, `monogram`, `introVideo`). Portrait photos around 1200×1800 px work best. The monogram should be a transparent PNG. The intro video (Lumière) should be a short muted MP4 loop.
+**Monogram:** nothing to design. Type your initials in `couple.initials` (for example `'E & L'`) and the monogram on the seal, header, closing and browser tab is drawn for you in this design's fonts and colour. To change its colour, edit `monogramStyle.color`. To use your own artwork instead, put a transparent PNG in `assets/` and set `monogram: 'assets/your-file.png'`.
+
+**Photos:** put your files in `assets/` and update the paths in `config.js` (`heroPhoto`, `featurePhoto`, `rsvpPhoto`, `gallery`). Portrait photos around 1200×1800 px work best.
+
+**Video:** the site uses a soft silk loop (`assets/silk.mp4`) with your monogram and names written over it, so it already matches your names. To use your own short muted MP4, set `introVideo`, and set `film.showNames: false` if your video already shows your names.
+
+## 2b. Registry and travel
+
+- `registry.items`: one line per registry, with a name, a short note and the link. Leave the list empty (`items: []`) to hide the Registry section and its menu link.
+- `stay.hotels`: hotels or room blocks, with a note for the group code and booking deadline. `stay.tips`: short questions and answers about the airport, parking or shuttles. Leave both empty to hide Travel & stay.
 
 ## 3. Colours and fonts
 

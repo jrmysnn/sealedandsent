@@ -293,3 +293,4 @@ h2 em, h1 em { font-style: italic; }
   .w-seat-card { padding: 1.4rem; column-gap: 1rem; }
 }
 .header:not(.is-scrolled) .brand { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.registry .head .lead, .stay .head .lead { max-width: 52ch; margin: 1rem auto 0; color: var(--muted); }

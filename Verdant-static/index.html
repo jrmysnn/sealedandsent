@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#3f4a2c" />
   <meta name="description" content="" />
   <title>Our Wedding</title>
-  <link rel="icon" type="image/png" href="assets/brand-monogram.png" />
+  <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&family=Allura&display=swap" rel="stylesheet" />
@@ -64,6 +64,8 @@
       <a href="#schedule">Schedule</a>
       <a href="#gallery">Gallery</a>
       <a href="#seating">Seating</a>
+      <a href="#stay" data-show-if="stay.hotels|stay.tips">Travel</a>
+      <a href="#registry" data-show-if="registry.items">Registry</a>
       <a class="nav-cta" href="#rsvp">RSVP</a>
     </nav>
   </header>
@@ -110,6 +112,10 @@
     <!-- MONOGRAM FILM (uses introVideo from config.js) -->
     <section class="film" data-show-if="introVideo" aria-label="Monogram animation">
       <video data-src="introVideo" data-poster="introPoster" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="film-names" data-show-if="film.showNames" aria-hidden="true">
+        <img data-src="monogram" alt="" />
+        <p><span data-text="couple.first"></span><em>&amp;</em><span data-text="couple.second"></span></p>
+      </div>
     </section>
 
     <section class="welcome section">
@@ -216,6 +222,15 @@
       </div>
     </section>
 
+    <section class="registry section" id="registry" data-show-if="registry.items">
+      <div class="head" data-reveal><p class="eyebrow">With love</p><h2>Registry</h2><p class="lead" data-text="registry.intro"></p></div>
+      <div class="venues" data-render="registry" data-reveal></div>
+    </section>
+    <section class="stay section" id="stay" data-show-if="stay.hotels|stay.tips">
+      <div class="head" data-reveal><p class="eyebrow">Getting there</p><h2>Travel &amp; stay</h2><p class="lead" data-text="stay.intro"></p></div>
+      <div class="venues" data-render="hotels" data-reveal></div>
+      <div class="faqs" data-render="tips" data-reveal></div>
+    </section>
     <section class="faq section">
       <div class="head" data-reveal><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
       <div class="faqs" data-render="faq" data-reveal></div>
