@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bridal Shower Games · Sealed &amp; Sent</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5f0;--ink:#3a1d1f;--acc:#b3202a;--soft:#f4d6d3;--line:#e3b7b3}
+body.classic{--bg:#fbf8f2;--ink:#2b2420;--acc:#a8834c;--soft:#efe4d0;--line:#dccdb2}
+body.sage{--bg:#f7f6f0;--ink:#2f3a2a;--acc:#6b7d55;--soft:#dfe5d3;--line:#c8d1b8}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font-family:Jost,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:28px 22px 40px;text-align:center}
+svg.bow{width:86px;display:block;margin:0 auto 4px}
+.eb{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:44px;line-height:1.1;margin:4px 0 6px}
+p.sub{font-family:'Cormorant Garamond';font-style:italic;font-size:19px;line-height:1.3;margin-bottom:20px}
+input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:center;outline:none}
+input:focus{border-color:var(--acc)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{display:block;width:100%;padding:15px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.games{display:grid;gap:12px;margin-top:8px}
+.game{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;gap:14px;align-items:center;color:var(--ink)}
+.game .ic{font-size:30px;font-family:'Noto Color Emoji',sans-serif}.game b{display:block;font-family:'Cormorant Garamond';font-size:22px;font-weight:600}.game small{font-size:13px;opacity:.75}
+.game.done{opacity:.55}
+.bar{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 18px;margin-bottom:16px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.q.emoji{font-size:54px;font-family:'Noto Color Emoji',sans-serif;letter-spacing:6px}
+.q.scr{font-family:'Cormorant Garamond';font-weight:600;font-size:34px;letter-spacing:.18em}
+.q.rc{font-family:'Cormorant Garamond';font-size:22px;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-family:'Cormorant Garamond';font-size:20px;color:var(--ink)}
+.opt.ok{background:var(--soft);border-color:var(--acc)}.opt.no{opacity:.45;text-decoration:line-through}
+.fb{height:24px;margin-top:10px;font-size:14px;color:var(--acc)}
+.score{font-family:'Pinyon Script';font-size:72px;color:var(--acc);line-height:1}
+.card{background:#fff;border:1.5px solid var(--acc);border-radius:18px;padding:22px;margin:10px 0}
+.small{font-size:13px;opacity:.7;margin-top:18px;line-height:1.5}
+.keys{text-align:left;font-family:'Cormorant Garamond';font-size:18px;line-height:1.45}.keys h3{font-family:Jost;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}
+.hide{display:none}
+</style></head><body><main id="app"></main>
+<script>
+const DATA={"emoji": [{"q": "🍯🌙", "a": "Honeymoon"}, {"q": "💒🔔", "a": "Wedding bells"}, {"q": "🎂🔪", "a": "Cutting the cake"}, {"q": "💐🤾‍♀️", "a": "Bouquet toss"}, {"q": "1️⃣💃🕺", "a": "First dance"}, {"q": "1️⃣👀", "a": "First look"}, {"q": "📸🧀", "a": "Say cheese"}, {"q": "💾📅", "a": "Save the date"}, {"q": "👔🪢", "a": "Tie the knot"}, {"q": "❤️🐦🐦", "a": "Love birds"}, {"q": "🔑❤️", "a": "Key to my heart"}, {"q": "👰🚿", "a": "Bridal shower"}, {"q": "🥶🦶", "a": "Cold feet"}, {"q": "❓👵", "a": "Something old"}, {"q": "❓🔵", "a": "Something blue"}, {"q": "⚽⛓️", "a": "Ball and chain"}], "scramble": [{"q": "ETUBQOU", "a": "BOUQUET"}, {"q": "EVLI", "a": "VEIL"}, {"q": "ONMYOOHEN", "a": "HONEYMOON"}, {"q": "AEGTEGEMNN", "a": "ENGAGEMENT"}, {"q": "TCENPOERI", "a": "RECEPTION"}, {"q": "MACNGEPHA", "a": "CHAMPAGNE"}, {"q": "DIDAMBEIRS", "a": "BRIDESMAID"}, {"q": "YCERNMEO", "a": "CEREMONY"}, {"q": "EDXTOU", "a": "TUXEDO"}, {"q": "OCETFTNI", "a": "CONFETTI"}, {"q": "RARTEG", "a": "GARTER"}, {"q": "VWSO", "a": "VOWS"}, {"q": "NAOMECR", "a": "ROMANCE"}, {"q": "HACLPE", "a": "CHAPEL"}, {"q": "EORVFER", "a": "FOREVER"}, {"q": "DIDAMON", "a": "DIAMOND"}], "romcom": [{"q": "A lake full of swans, a summer romance, and a love story read aloud years later.", "a": "The Notebook"}, {"q": "Two friends argue for years about whether men and women can just be friends.", "a": "When Harry Met Sally"}, {"q": "A bridesmaid with a closet full of dresses finally gets her own love story.", "a": "27 Dresses"}, {"q": "A widower's son calls a radio show, and a woman across the country is listening.", "a": "Sleepless in Seattle"}, {"q": "A boss needs a fake fiancé to stay in the country, so she asks her assistant.", "a": "The Proposal"}, {"q": "A movie star walks into a little travel bookshop in London.", "a": "Notting Hill"}, {"q": "A writer tries to lose a guy for her column, while he tries to keep her for a bet.", "a": "How to Lose a Guy in 10 Days"}, {"q": "A bride-to-be invites three possible dads to her Greek island wedding.", "a": "Mamma Mia!"}, {"q": "A maid of honor and a rival bridesmaid compete for the bride's attention.", "a": "Bridesmaids"}, {"q": "A professional planner falls for the groom of the wedding she's planning.", "a": "The Wedding Planner"}, {"q": "A bride who keeps leaving grooms at the altar meets a reporter writing about her.", "a": "Runaway Bride"}, {"q": "A woman meets her boyfriend's very wealthy family in Singapore.", "a": "Crazy Rich Asians"}, {"q": "A big, loud family takes over a wedding to a non-Greek groom.", "a": "My Big Fat Greek Wedding"}, {"q": "A new girl at school is paid to date the bad boy, with a poem to follow.", "a": "10 Things I Hate About You"}]};
+const BOW='<svg class="bow" viewBox="0 0 120 80" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34 C44 14 18 6 10 16 C2 26 14 44 34 44 C44 44 54 40 60 34Z" fill="var(--soft)"/><path d="M60 34 C76 14 102 6 110 16 C118 26 106 44 86 44 C76 44 66 40 60 34Z" fill="var(--soft)"/><path d="M54 36 C46 52 38 66 30 76"/><path d="M66 36 C74 52 82 66 90 76"/><ellipse cx="60" cy="35" rx="7.5" ry="8.5" fill="var(--acc)"/></svg>';
+const t=new URLSearchParams(location.search).get('t'); if(['classic','sage','cherry'].includes(t)) document.body.className=t;
+const app=document.getElementById('app');
+const S=JSON.parse(localStorage.getItem('ssgames')||'{}'); S.scores=S.scores||{};
+const save=()=>localStorage.setItem('ssgames',JSON.stringify(S));
+const GAMES={emoji:{n:'Emoji Pictionary',ic:'💍',d:'Guess the wedding phrase'},scramble:{n:'Word Scramble',ic:'🔤',d:'Unscramble wedding words'},romcom:{n:'Name That Rom-Com',ic:'🎬',d:'Guess the love story'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const head=(h,sub)=>`${BOW}<div class="eb">Bridal Shower</div><h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}`;
+function shuffle(a,seed){a=a.slice();let s=seed||Math.random()*1e9;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+  if(!S.name){app.innerHTML=head('Shower Games','Type your name to start playing.')+`<input id="nm" maxlength="30" placeholder="Your name" autocomplete="given-name"><button class="btn" id="go">Let's play</button><p class="small">Your answers stay on your phone. Show your score to the host when you finish.</p>`;
+    const go=()=>{const v=document.getElementById('nm').value.trim(); if(!v) return; S.name=v; save(); home()};
+    document.getElementById('go').onclick=go; document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')go()}; return}
+  const total=Object.values(S.scores).reduce((a,b)=>a+b.s,0);
+  app.innerHTML=head(`Hi, ${esc(S.name)}!`,'Pick a game. Every right answer is a point.')+`<div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="game ${S.scores[k]?'done':''}" data-k="${k}"><span class="ic">${g.ic}</span><span><b>${g.n}</b><small>${S.scores[k]?`Done · ${S.scores[k].s}/${S.scores[k].n} points`:g.d}</small></span></button>`).join('')}</div>`+
+  (Object.keys(S.scores).length?`<div class="card"><div class="eb">Your total</div><div class="score">${total}</div><div class="small" style="margin-top:4px">${esc(S.name)} · show this to the host</div></div>`:'')+
+  `<p class="small"><a href="#" id="rs" style="color:inherit">Start over</a></p>`;
+  app.querySelectorAll('.game').forEach(b=>b.onclick=()=>play(b.dataset.k));
+    document.getElementById('rs').onclick=e=>{e.preventDefault(); if(confirmReset()) {localStorage.removeItem('ssgames'); location.reload()}};
+}
+function confirmReset(){return window.confirm('Clear your name and scores?')}
+function play(k){
+  const items=shuffle(DATA[k]); let i=0, score=0; const t0=Date.now();
+  const titles=DATA[k].map(x=>x.a);
+  const step=()=>{
+    if(i>=items.length){S.scores[k]={s:score,n:items.length,sec:Math.round((Date.now()-t0)/1000)}; save(); done(k); return}
+    const it=items[i]; const opts=shuffle([it.a,...shuffle(titles.filter(x=>x!==it.a)).slice(0,3)]);
+    app.innerHTML=`<div class="bar"><span>${GAMES[k].n}</span><span>${i+1} / ${items.length} · ${score} pts</span></div><div class="q ${k==='emoji'?'emoji':k==='scramble'?'scr':'rc'}">${esc(it.q)}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(k==='scramble'?o.charAt(0)+o.slice(1).toLowerCase():o)}</button>`).join('')}</div><div class="fb"></div>`;
+    app.querySelectorAll('.opt').forEach((b,j)=>b.onclick=()=>{
+      const right=opts[j]===it.a; if(right) score++;
+      app.querySelectorAll('.opt').forEach((x,m)=>{x.disabled=true; if(opts[m]===it.a) x.classList.add('ok'); else if(m===j) x.classList.add('no')});
+      app.querySelector('.fb').textContent=right?'Yes! ♡':'So close!';
+      setTimeout(()=>{i++;step()}, right?650:1200);
+    });
+  }; step();
+}
+function done(k){const r=S.scores[k];
+  app.innerHTML=head('Well done!',`${GAMES[k].n}`)+`<div class="card"><div class="score">${r.s} / ${r.n}</div><div class="small" style="margin-top:6px">${esc(S.name)} · ${Math.floor(r.sec/60)}m ${r.sec%60}s</div></div><button class="btn" id="bk">Play another game</button>`;
+  document.getElementById('bk').onclick=home;}
+function keys(){
+  const sec=(k,f)=>`<h3>${GAMES[k].n}</h3>`+DATA[k].map((x,i)=>`<div>${i+1}. ${f(x)}</div>`).join('');
+  app.innerHTML=head('Answer Key','For the host only.')+`<div class="keys">${sec('emoji',x=>`<span style="font-family:'Noto Color Emoji'">${x.q}</span> ${esc(x.a)}`)}${sec('scramble',x=>`${esc(x.q)} → ${esc(x.a)}`)}${sec('romcom',x=>esc(x.a))}</div><button class="btn" id="bk">Back</button>`;
+  document.getElementById('bk').onclick=home;}
+if(new URLSearchParams(location.search).get('host')==='1') keys(); else home();
+</script></body></html>
