@@ -54,7 +54,7 @@ function home(){
   const total=Object.values(S.scores).reduce((a,b)=>a+b.s,0);
   app.innerHTML=head(`Hi, ${esc(S.name)}!`,'Pick a game. Every right answer is a point.')+`<div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="game ${S.scores[k]?'done':''}" data-k="${k}"><span class="ic">${g.ic}</span><span><b>${g.n}</b><small>${S.scores[k]?`Done · ${S.scores[k].s}/${S.scores[k].n} points`:g.d}</small></span></button>`).join('')}</div>`+
   (Object.keys(S.scores).length?`<div class="card"><div class="eb">Your total</div><div class="score">${total}</div><div class="small" style="margin-top:4px">${esc(S.name)} · show this to the host</div></div>`:'')+
-  `<a class="btn" href="https://www.etsy.com/shop/SealedAndSentPH" target="_blank" rel="noopener" style="text-decoration:none">Get the full games bundle</a><p class="small">The full bundle has 15 printable games in 3 colors, plus this phone version for your guests.</p><p class="small"><a href="#" id="rs" style="color:inherit">Start over</a></p>`;
+  `<a class="btn" href="https://www.etsy.com/listing/4646867406" target="_blank" rel="noopener" style="text-decoration:none">Get the full games bundle</a><p class="small">The full bundle has 11 printable games, cards and signs in 3 colors, plus the full phone version for your guests.</p><p class="small"><a href="#" id="rs" style="color:inherit">Start over</a></p>`;
   app.querySelectorAll('.game').forEach(b=>b.onclick=()=>play(b.dataset.k));
     document.getElementById('rs').onclick=e=>{e.preventDefault(); if(confirmReset()) {localStorage.removeItem('ssgames-demo'); location.reload()}};
 }
@@ -75,7 +75,7 @@ function play(k){
   }; step();
 }
 function done(k){const r=S.scores[k];
-  app.innerHTML=head('Well done!',`${GAMES[k].n}`)+`<div class="card"><div class="score">${r.s} / ${r.n}</div><div class="small" style="margin-top:6px">${esc(S.name)} · ${Math.floor(r.sec/60)}m ${r.sec%60}s</div></div><button class="btn" id="bk">Play another game</button><a class="btn" href="https://www.etsy.com/shop/SealedAndSentPH" target="_blank" rel="noopener" style="text-decoration:none">Get the full games bundle</a><p class="small">The full bundle has 15 printable games in 3 colors, plus this phone version for your guests.</p>`;
+  app.innerHTML=head('Well done!',`${GAMES[k].n}`)+`<div class="card"><div class="score">${r.s} / ${r.n}</div><div class="small" style="margin-top:6px">${esc(S.name)} · ${Math.floor(r.sec/60)}m ${r.sec%60}s</div></div><button class="btn" id="bk">Play another game</button><a class="btn" href="https://www.etsy.com/listing/4646867406" target="_blank" rel="noopener" style="text-decoration:none">Get the full games bundle</a><p class="small">The full bundle has 11 printable games, cards and signs in 3 colors, plus the full phone version for your guests.</p>`;
   document.getElementById('bk').onclick=home;}
 function keys(){
   const sec=(k,f)=>`<h3>${GAMES[k].n}</h3>`+DATA[k].map((x,i)=>`<div>${i+1}. ${f(x)}</div>`).join('');
