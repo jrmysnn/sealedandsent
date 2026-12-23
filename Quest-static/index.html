@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Our Wedding</title>
+<meta name="claude:search" content="A fantasy-map wedding website demo. Guests break a wax seal, then walk a little bride and groom around a hand-drawn realm with keys or taps; each building opens a wedding section such as RSVP, seating, countdown and registry. Like a cozy RPG overworld." />
+<meta name="description" content="" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/quest.css" />
+<script src="config.js"></script>
+</head>
+<body>
+<!-- ============ INTRO: the sealed scroll ============ -->
+<div class="intro" id="intro">
+  <div class="intro-bg" style="background-image:url(assets/art/dragon.jpg)"></div>
+  <div class="scroll-roll" id="scroll">
+    <div class="rod top"></div>
+    <div class="sheet">
+      <p class="greet" data-guest-greeting hidden><span data-text="invitation.dearLabel">Dear</span> <span data-guest-name></span>,</p>
+      <p class="eyebrow" data-text="quest.welcome">Our quest begins</p>
+      <h1 class="names"><span data-text="couple.first"></span><i>&amp;</i><span data-text="couple.second"></span></h1>
+      <p class="line" data-text="invitation.line1"></p>
+      <p class="line" data-text="invitation.line2"></p>
+      <p class="when" data-text="dateText"></p>
+      <p class="where" data-text="venue.ceremony.name"></p>
+      <button class="btn gold" type="button" id="begin"><span data-text="invitation.enterLabel">Begin the quest</span></button>
+      <p class="howto" data-text="quest.howTo"></p>
+    </div>
+    <div class="rod bottom"></div>
+  </div>
+  <button class="seal" id="seal" type="button" aria-label="Break the seal and open your invitation"><span class="seal-ini" data-text="couple.initials"></span></button>
+  <p class="seal-hint" data-text="invitation.openLabel">Break the seal</p>
+</div>
+
+<!-- ============ THE WORLD ============ -->
+<main id="viewport" class="viewport" aria-label="A map of our wedding. Use the quest log to visit each place.">
+  <div id="world" class="world"></div>
+  <div class="vignette" aria-hidden="true"></div>
+</main>
+
+<!-- HUD -->
+<header class="hud-top">
+  <div class="title-plate"><b><span data-text="couple.first"></span> &amp; <span data-text="couple.second"></span></b><small data-text="dateText"></small></div>
+  <div class="hud-count" aria-label="Days until the wedding"><b data-hud-days>0</b><small data-text="labels.days">Days</small></div>
+  <button class="btn ghost" id="log-btn" type="button" aria-expanded="false" aria-controls="questlog">Quest log <span id="log-count"></span></button>
+</header>
+<aside class="questlog" id="questlog" hidden>
+  <h2>Quest log</h2>
+  <p class="sub">Visit every place, or jump straight there.</p>
+  <ol id="log-list"></ol>
+</aside>
+<div class="minimap" id="minimap" aria-hidden="true"><div id="mini-inner"></div><span id="mini-dot"></span></div>
+<div class="dpad" id="dpad" aria-hidden="true">
+  <button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="right">▶</button><button data-dir="down">▼</button>
+</div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<!-- ============ PLACES (each opens as a scroll) ============ -->
+<dialog class="place" id="p-chapel" data-art="hall">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">The ceremony</p><h2 data-place-title="chapel"></h2>
+  <div class="venue" data-venue="ceremony"></div>
+  <h3>Order of the day</h3><ol class="w-schedule" data-render="schedule"></ol>
+  <h3 data-text="dressCode.title"></h3><p data-text="dressCode.text"></p><div class="palette" data-render="palette"></div>
+  <p class="cal"><a class="btn gold" href="#" data-calendar="google">Add to Google Calendar</a> <a class="btn ghost" href="#" data-calendar="ics">Apple / Outlook</a></p>
+  </div></dialog>
+
+<dialog class="place" id="p-tavern" data-art="tavern">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">The reception</p><h2 data-place-title="tavern"></h2>
+  <div class="venue" data-venue="reception"></div>
+  <h3>Gifts</h3><p data-text="gifts"></p>
+  </div></dialog>
+
+<dialog class="place" id="p-board" data-art="dice">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Will you join the party?</p><h2 data-place-title="board"></h2>
+  <p class="deadline" data-text="rsvp.deadline"></p>
+  <form id="rsvp-form" class="form" novalidate>
+    <label class="w-field"><span>Your name</span><input name="name" required autocomplete="name" /></label>
+    <label class="w-field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+    <fieldset class="w-field choice"><legend>Will you join the quest?</legend>
+      <label><input type="radio" name="attending" value="yes" checked /><span>Yes, count me in</span></label>
+      <label><input type="radio" name="attending" value="no" /><span>Sadly, no</span></label></fieldset>
+    <div class="row" data-if-attending>
+      <label class="w-field"><span>Party size</span><select name="guests"></select></label>
+      <label class="w-field"><span>Feast choice</span><select name="meal"></select></label></div>
+    <label class="w-field"><span>Message or dietary needs</span><textarea name="message" rows="3"></textarea></label>
+    <input class="w-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn gold" type="submit">Send my reply</button>
+    <p class="status" data-rsvp-status role="status"></p>
+  </form>
+  </div></dialog>
+
+<dialog class="place" id="p-seer" data-art="elven">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">The seer knows your seat</p><h2 data-place-title="seer"></h2>
+  <p data-text="seating.intro"></p>
+  <form id="seat-form" class="seat-form" role="search"><label class="sr-only" for="seat-name">Your name</label>
+    <input id="seat-name" placeholder="Type your name…" autocomplete="name" /><button class="btn gold" type="submit">Reveal</button></form>
+  <div id="seat-suggest" class="suggest"></div><div id="seat-result" aria-live="polite"></div>
+  <div class="tables" data-render="tables"></div>
+  <div class="seat-qr"><div class="qr-frame" data-qr="seating"></div><p>Scan at the venue</p></div>
+  </div></dialog>
+
+<dialog class="place" id="p-tower" data-art="tower">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">The great day draws near</p><h2 data-place-title="tower"></h2>
+  <div class="clock"><div><b data-count="days" data-pad="3">000</b><small data-text="labels.days"></small></div><div><b data-count="hours">00</b><small data-text="labels.hours"></small></div><div><b data-count="minutes">00</b><small data-text="labels.minutes"></small></div><div><b data-count="seconds">00</b><small data-text="labels.seconds"></small></div></div>
+  <p class="done" data-countdown-done hidden>Today is the day!</p>
+  <p class="when-big" data-text="dateText"></p><p data-text="timeText"></p>
+  <p class="cal"><a class="btn gold" href="#" data-calendar="google">Add to Google Calendar</a> <a class="btn ghost" href="#" data-calendar="ics">Apple / Outlook</a></p>
+  </div></dialog>
+
+<dialog class="place" id="p-library" data-art="hall">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Our story</p><h2 data-place-title="library"></h2>
+  <p class="lead" data-text="welcome.text"></p>
+  <div class="story" data-render="story"></div>
+  <h3>Portraits</h3><div class="gallery" data-render="gallery"></div>
+  </div></dialog>
+
+<dialog class="place" id="p-vault" data-art="treasure" data-show-if="registry.items">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Registry</p><h2 data-place-title="vault"></h2>
+  <p data-text="registry.intro"></p><div class="cards" data-render="registry"></div>
+  </div></dialog>
+
+<dialog class="place" id="p-inn" data-art="dragonnight" data-show-if="stay.hotels|stay.tips">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Travel &amp; stay</p><h2 data-place-title="inn"></h2>
+  <p data-text="stay.intro"></p><div class="cards" data-render="hotels"></div><div class="faq" data-render="tips"></div>
+  </div></dialog>
+
+<dialog class="place" id="p-guild" data-art="hall">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Our companions</p><h2 data-place-title="guild"></h2>
+  <div class="party" data-render="party"></div>
+  </div></dialog>
+
+<dialog class="place" id="p-oracle" data-art="elven">
+  <div class="place-art"></div><div class="place-body">
+  <p class="eyebrow">Ask the oracle</p><h2 data-place-title="oracle"></h2>
+  <div class="faq" data-render="faq"></div>
+  </div></dialog>
+
+<script src="js/qrcode.js"></script>
+<script src="js/wedding-core.js"></script>
+<script src="js/quest-world.js"></script>
+</body>
+</html>
